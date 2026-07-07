@@ -1,0 +1,4 @@
+Contact: mailto:support@pocketshepherd.com
+Expires: 2027-07-02T23:59:00Z
+Preferred-Languages: en
+Canonical: https://optiyou.co/.well-known/security.txt
