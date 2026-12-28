@@ -29,11 +29,14 @@
 		FC48C0B7F9C5F6263FB7C909 /* SavedProductsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEEA3EBE980B2954984CDCCF /* SavedProductsView.swift */; };
 		DA0C00000000000000000020 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000000 /* index.html */; };
 		DA0C00000000000000000021 /* gym-1.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000001 /* gym-1.js */; };
+		DA0C00000000000000000062 /* gym-scan-1.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000052 /* gym-scan-1.js */; };
 		DA0C00000000000000000022 /* gym-data-1.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000002 /* gym-data-1.js */; };
 		DA0C00000000000000000023 /* gym-art-1.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000003 /* gym-art-1.js */; };
 		DA0C00000000000000000024 /* gym-1.css in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000004 /* gym-1.css */; };
 		DA0C00000000000000000025 /* gym-1.svg in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000005 /* gym-1.svg */; };
 		DA0C00000000000000000026 /* GymHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000006 /* GymHome.swift */; };
+		DA0C00000000000000000061 /* WalkSurveyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000051 /* WalkSurveyView.swift */; };
+		DA0C00000000000000000060 /* WalkCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000050 /* WalkCapture.swift */; };
 		DA0C00000000000000000027 /* GymSetSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000007 /* GymSetSheet.swift */; };
 /* End PBXBuildFile section */
 
@@ -73,11 +76,14 @@
 		FF79DE55AA322B054EA36746 /* OptiyouAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptiyouAPIClient.swift; sourceTree = "<group>"; };
 		DA0C00000000000000000000 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "../public/index.html"; sourceTree = SOURCE_ROOT; };
 		DA0C00000000000000000001 /* gym-1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-1.js"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000052 /* gym-scan-1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-scan-1.js"; sourceTree = SOURCE_ROOT; };
 		DA0C00000000000000000002 /* gym-data-1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-data-1.js"; sourceTree = SOURCE_ROOT; };
 		DA0C00000000000000000003 /* gym-art-1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-art-1.js"; sourceTree = SOURCE_ROOT; };
 		DA0C00000000000000000004 /* gym-1.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "../public/gym-1.css"; sourceTree = SOURCE_ROOT; };
 		DA0C00000000000000000005 /* gym-1.svg */ = {isa = PBXFileReference; lastKnownFileType = image.svg; path = "../public/gym-1.svg"; sourceTree = SOURCE_ROOT; };
 		DA0C00000000000000000006 /* GymHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Optiyou/Gym/GymHome.swift"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000051 /* WalkSurveyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Optiyou/Gym/WalkSurveyView.swift"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000050 /* WalkCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Optiyou/Gym/WalkCapture.swift"; sourceTree = SOURCE_ROOT; };
 		DA0C00000000000000000007 /* GymSetSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Optiyou/Gym/GymSetSheet.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
@@ -197,11 +203,14 @@
 			children = (
 				DA0C00000000000000000000 /* index.html */,
 				DA0C00000000000000000001 /* gym-1.js */,
+				DA0C00000000000000000052 /* gym-scan-1.js */,
 				DA0C00000000000000000002 /* gym-data-1.js */,
 				DA0C00000000000000000003 /* gym-art-1.js */,
 				DA0C00000000000000000004 /* gym-1.css */,
 				DA0C00000000000000000005 /* gym-1.svg */,
 				DA0C00000000000000000006 /* GymHome.swift */,
+				DA0C00000000000000000051 /* WalkSurveyView.swift */,
+				DA0C00000000000000000050 /* WalkCapture.swift */,
 				DA0C00000000000000000007 /* GymSetSheet.swift */,
 			);
 			name = Gym;
@@ -284,6 +293,7 @@
 			files = (
 				DA0C00000000000000000020 /* index.html in Resources */,
 				DA0C00000000000000000021 /* gym-1.js in Resources */,
+				DA0C00000000000000000062 /* gym-scan-1.js in Resources */,
 				DA0C00000000000000000022 /* gym-data-1.js in Resources */,
 				DA0C00000000000000000023 /* gym-art-1.js in Resources */,
 				DA0C00000000000000000024 /* gym-1.css in Resources */,
@@ -307,6 +317,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				DA0C00000000000000000026 /* GymHome.swift in Sources */,
+				DA0C00000000000000000061 /* WalkSurveyView.swift in Sources */,
+				DA0C00000000000000000060 /* WalkCapture.swift in Sources */,
 				DA0C00000000000000000027 /* GymSetSheet.swift in Sources */,
 				7BA0E7E5B0A874730420BAF8 /* AppRootView.swift in Sources */,
 				DCECF88644450D8C527FF3F6 /* AppStore.swift in Sources */,

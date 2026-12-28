@@ -55,3 +55,44 @@ test('All movements have form guidance, and both build descriptions bundle the s
   assert.ok(read('ios/project.yml').includes('../public/'+file));
  }
 });
+const survey={module:{exports:{}},crypto:require('node:crypto')};
+vm.runInNewContext(read('public/gym-scan-1.js'),survey);
+const scan=survey.module.exports;
+const example=(observations)=>scan.build({id:'sample',zone:'Test',level:1,path:[[0,0],[4,3]],planes:[[[0,0],[0,2]]],observations});
+const at=(x,seconds,lines=['Octane','PRO4700'])=>({seconds,point:x===null?null:[x,1],lines,manual:false});
+test('City schedule quantities transcribe to 114 across 38 categories',()=>{
+ assert.equal(scan.inventory.length,38);
+ assert.equal(scan.inventory.reduce((n,entry)=>n+entry[1],0),114);
+});
+test('Model field and historical vocabulary require visible evidence',()=>{
+ assert.equal(scan.identify(['Life Fitness','Chest Press']).model,'');
+ assert.equal(scan.identify(['Life Fitness','MODEL NO. LF-12345']).model,'LF-12345');
+ assert.equal(scan.identify(['Octane','PRO4700']).model,'PRO4700');
+ assert.equal(scan.identify(['M3']).model,'');
+ assert.equal(scan.identify(['Keiser','M3']).type,'Indoor cycle');
+ assert.equal(scan.identify(['Cybex','Keiser','M3']).model,'');
+ assert.equal(scan.identify(['SERIAL NO. 123456']).model,'');
+ assert.equal(scan.identify(['Life Fitness','95R','95C']).model,'');
+});
+test('Merge adjacent sightings only. Never invent a coordinate or retain raw OCR.',()=>{
+ const result=example([at(1,0),at(1.2,1),at(2.4,2),at(null,3),at(null,4),at(null,9),at(0,10,['OPEN 24 HOURS'])]);
+ assert.equal(result.pins.length,4);
+ assert.equal(result.pins[0].sightings,2);
+ assert.equal(result.pins[2].point,null);
+ assert.equal(JSON.stringify(result).includes('lines'),false);
+ assert.ok(result.pins.every(p=>p.verified===false));
+});
+test('Same position with different brands and manually marked machines stays separate',()=>{
+ const manual={...at(2,2,[]),manual:true};
+ const r=example([at(2,0,['Keiser']),at(2,1,['Cybex']),manual]);
+ assert.equal(r.pins.length,3);
+ const g=scan.geometry(r);const [x,y]=g.project([2,1]);
+ assert.ok(x>=24&&x<=336&&y>=24&&y<=246);
+});
+test('Import rejects malformed geometry and strips local station checks',()=>{
+ const run=example([at(1,0)]);run.pins[0].verified=true;run.pins[0].station='R1';
+ const imported=scan.validate({format:'optiyou-walk-1',run});
+ assert.equal(imported.pins[0].verified,false);
+ assert.equal(imported.pins[0].station,'');
+ run.path.push([1,'<script>']);assert.throws(()=>scan.validate({format:'optiyou-walk-1',run}));
+});

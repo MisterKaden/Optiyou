@@ -6,6 +6,8 @@ Open `public/index.html` for the static planner or serve the public directory fo
 
 Run `node --test checks/gym.test.cjs` for the gym model and resource checks.
 
+See the [iPhone walkthrough guide and Cloverdale source records](docs/walkthrough.md) for the experimental AR capture flow. The web planner includes a simulated survey and local JSON review.
+
 ## Develop
 
 ```bash

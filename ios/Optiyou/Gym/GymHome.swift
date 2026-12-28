@@ -15,9 +15,9 @@ struct GymSetRequest: Decodable, Identifiable {
 }
 
 struct FloorSurveyDocument: FileDocument {
-    static var readableContentTypes: [UTType] { [.commaSeparatedText] }
+    static var readableContentTypes: [UTType] { [.commaSeparatedText, .json] }
     let data: Data
-    init(csv: String) { data = Data(csv.utf8) }
+    init(text: String) { data = Data(text.utf8) }
     init(configuration: ReadConfiguration) throws {
         guard let bytes = configuration.file.regularFileContents else {
             throw CocoaError(.fileReadCorruptFile)
@@ -40,8 +40,13 @@ struct GymHome: View {
                     bridge.record(entry, load: load, reps: reps, unit: unit)
                 }
             }
+            .fullScreenCover(isPresented: $state.scanning) {
+                WalkSurveyView { json, completion in
+                    bridge.receiveSurvey(json, completion: completion)
+                }
+            }
             .fileExporter(isPresented: $state.exporting, document: bridge.survey,
-                          contentType: .commaSeparatedText, defaultFilename: "Cloverdale-survey") { result in
+                          contentType: bridge.exportType, defaultFilename: bridge.exportType == .json ? "Optiyou-walk" : "Cloverdale-survey") { result in
                 if case .failure(let error) = result { bridge.errorText = error.localizedDescription }
             }
             .alert("Optiyou", isPresented: Binding(
@@ -57,7 +62,18 @@ struct GymHome: View {
 final class GymBridge {
     var entry: GymSetRequest?
     var survey: FloorSurveyDocument?
+    var exportType = UTType.commaSeparatedText
     var exporting = false
+    var scanning = false
+    func receiveSurvey(_ json: String, completion: @escaping @MainActor (Bool) -> Void) {
+        guard let web else { completion(false); return }
+        web.callAsyncJavaScript("return receiveWalk(JSON.parse(source))", arguments: ["source": json],
+            in: nil, in: .page) { result in
+                if case .success(let saved) = result { completion(saved as? Bool == true) }
+                else { completion(false) }
+            }
+    }
+
     var errorText: String?
     @ObservationIgnored weak var web: WKWebView?
 
@@ -118,14 +134,23 @@ private struct GymPlanner: UIViewRepresentable {
                   let payload = message.body as? [String: Any],
                   let kind = payload["kind"] as? String else { return }
             switch kind {
+            case "walk":
+                bridge.scanning = true
             case "log":
                 do {
                     let data = try JSONSerialization.data(withJSONObject: payload)
                     bridge.entry = try JSONDecoder().decode(GymSetRequest.self, from: data)
                 } catch { bridge.errorText = "Unable to read this set." }
+            case "walkExport":
+                if let json = payload["json"] as? String {
+                    bridge.exportType = .json
+                    bridge.survey = FloorSurveyDocument(text: json)
+                    bridge.exporting = true
+                }
             case "survey":
+                bridge.exportType = .commaSeparatedText
                 if let csv = payload["csv"] as? String {
-                    bridge.survey = FloorSurveyDocument(csv: csv)
+                    bridge.survey = FloorSurveyDocument(text: csv)
                     bridge.exporting = true
                 }
             default: break

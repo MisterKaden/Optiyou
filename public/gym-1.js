@@ -76,6 +76,8 @@ function gym(){
  <div class="soft"><strong>Draft map</strong><p>Surrey lists two levels, two squat racks and dumbbells up to 70 lb. The positions, codes, floor assignments and some machines are examples. Confirm on site before using this for directions.</p></div>
  <p>Numbers show workout order. Amber marks a busy or unavailable station. Tap a pin for setup, form cues and position edits.</p>
  <p>${s.demo?'Sample statuses demonstrate a crowded gym.':'Only your reports appear.'} No live feed. Local availability reports expire after five minutes. Out of service remains until cleared.</p>
+ ${native?btn('Scan gym with iPhone','walk:start','primary'):''}
+ ${btn('Floor surveys and City inventory','walk:list','outline')}
  ${btn(s.demo?'Turn off sample statuses':'Show sample statuses','demo','outline')}
  ${btn('Export floor survey (CSV)','csv','primary')}
  <small>Workout history and notes stay on this device. Export includes station notes, not workout logs.</small>
@@ -86,6 +88,7 @@ function station(id,ex=stations[id][2][0]){
  dialog(name,`<div class="line">${thumb(id)}<div class="grow"><strong>${id} · Level ${levelOf(id)+1} draft</strong><p class="tiny">${listed?'Type listed by Surrey':'Example equipment · verify on site'}</p>${pill(id)}</div></div>
  <div class="flex">${Object.entries(labels).map(([k,t])=>btn(k==='unknown'?'Clear':t,'report:'+id+':'+k+':'+(ex||''),'outline tiny')).join('')}</div>
  <small>${s.reports[id]?'Local report · '+new Date(s.reports[id].time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):s.demo?'Sample status':'No report'} · No live data</small>
+ ${scanSummary(id)}
  ${moves.length>1?'<div class="flex">'+moves.map(m=>btn(exercises[m][0],'station:'+id+':'+m,ex===m?'primary':'outline')).join('')+'</div>':''}
  ${info?`<hr><h3>${info[0]}</h3><p><b>Set up</b> · ${info[2]}</p><p><b>Do</b> · ${info[3]}</p><p><b>Avoid</b> · ${info[4]}</p>
  ${link(guideURL(ex),'View exercise guide')}<small>Follow the machine placard. Ask staff if unsure. Stop if you feel pain.</small>
@@ -181,6 +184,7 @@ function handle(act){
  switch(action){
  case 'close':sheet.close();return;
  case 'gym':gym();return;
+ case 'walk':walkAction(a,b,c);return;
  case 'demo':s.demo=!s.demo;render();gym();return;
  case 'csv':survey();return;
  case 'tab':tab=i;window.scrollTo(0,0);break;
@@ -236,3 +240,137 @@ setInterval(()=>{
  stateKey=key;
 },1000);
 render();
+
+// Draft surveys are local and independent of the schematic workout template.
+const surveyKey = 'optiyou.walks.v1';
+let walks=[];
+let storageReady=true;
+try { walks=JSON.parse(localStorage.getItem(surveyKey))||[]; } catch {storageReady=false;}
+function persistWalks(next){
+ if(!storageReady)return false;
+ try{localStorage.setItem(surveyKey,JSON.stringify(next));walks=next;return true;}catch{return false;}
+}
+function receiveWalk(raw){
+ const run=GymScan.build(raw);
+ if(!persistWalks([run,...walks.filter(x=>x.id!==run.id)]))return false;
+ showWalk(0);
+ return true;
+}
+function scanSummary(id){
+ const pin=walks.flatMap(r=>r.pins).find(p=>p.verified&&p.station===id);
+ return pin?'<div class="soft"><strong>Checked on this device</strong><p>'+esc([pin.make,pin.model,pin.type].filter(Boolean).join(' · '))+'</p></div>':'';
+}
+function walkLibrary(){
+ dialog('Floor surveys',`
+  ${native?btn('Start iPhone walkthrough','walk:start','primary'):'<p>Use the Optiyou iPhone build to capture a walkthrough. This browser can open an exported survey.</p>'}
+  ${btn('Try a sample walkthrough','walk:example','outline')}
+  <label>Open an Optiyou survey<input id="walkFile" type="file" accept="application/json,.json"></label><p id="fileError" role="alert"></p>
+  ${walks.map((run,i)=>btn(esc(run.zone)+' · L'+run.level+' · '+run.pins.length+' entries','walk:show:'+i,'outline')).join('')}
+  <div class="soft"><strong>Cloverdale · City reference</strong><p>Surrey’s 2025 maintenance list totals 114 items across 38 categories. Some entries are parts of a shared machine. Check each one on site.</p></div>
+  ${btn('See maintenance checklist','walk:catalog','outline')}
+  ${link('https://www.surrey.ca/sites/default/files/media/tender_docs/ADD%202021-031%20-%20Addendum%20No.%202.pdf#page=90','2010 floor plans · pages 90–92')}
+  <small>For context only. Equipment positions need a current walkthrough.</small>`);
+ $('walkFile').onchange=async e=>{
+   const file=e.target.files[0];if(!file)return;
+   try{
+    if(file.size>2000000)throw Error();
+    const item=GymScan.validate(JSON.parse(await file.text()));
+    if(!persistWalks([item,...walks]))throw Error();
+    showWalk(0);
+   }catch{if($('fileError'))$('fileError').textContent='Could not open this file. Choose an Optiyou JSON survey under 2 MB and check device storage.';}
+ };
+}
+function mapGraphic(run){
+ const {project}=GymScan.geometry(run);
+ const path=points=>points.map(p=>project(p).join(',')).join(' ');
+ return `<svg id="walkMap" viewBox="0 0 360 270" role="img" aria-label="Draft showing path, detected surfaces and numbered equipment" width="100%">
+ <rect width="360" height="270" rx="12" fill="#eaf0df"/>
+ ${run.planes.map(pair=>`<polyline points="${path(pair)}" stroke="#52604e" stroke-width="4" stroke-linecap="round"/>`).join('')}
+ <polyline points="${path(run.path)}" fill="none" stroke="#008279" stroke-width="2" stroke-dasharray="4 3"/>
+ ${run.pins.map((p,i)=>{if(!p.point)return '';const [x,y]=project(p.point);return `<g transform="translate(${x} ${y})" data-act="walk:edit:${walks.indexOf(run)}:${i}"><circle r="11" fill="${p.verified?'#b6f900':'#ffd180'}" stroke="#12351b"/><text text-anchor="middle" y="4" font-size="11" font-weight="bold">${i+1}</text></g>`;}).join('')}</svg>`;
+}
+function showWalk(i,place=-1){
+ const r=walks[i];
+ dialog(r.zone,`<p>Level ${r.level} · ${date(r.date)} · ${r.pins.filter(p=>p.verified).length} of ${r.pins.length} checked</p>
+ ${place>=0?'<b>Tap a position on the map for entry '+(place+1)+'</b>':''}
+ ${mapGraphic(r)}
+ <small>Dashed line = walk. Grey lines = vertical surfaces, including possible mirrors. Amber = review. Lime = checked. This is a local sketch of one pass.</small>
+ ${place>=0?btn('Cancel placement','walk:show:'+i,'outline'):`
+ ${r.pins.map((p,j)=>btn('<span class="grow">'+(j+1)+'. '+esc([p.type,p.make,p.model].filter(Boolean).join(' · ')||'Unidentified machine')+'<br><small>'+Math.floor(p.seconds)+'s · '+(p.point?'On map':'Position unknown')+' · '+(p.verified?'Checked':esc(p.basis))+'</small></span>'+icon('right'),'walk:edit:'+i+':'+j,'action item')).join('')||'<p>No labels recognised. Add equipment manually or scan the plates more closely.</p>'}
+ ${btn('Add missing machine','walk:add:'+i,'outline')}
+ ${btn('Export survey JSON','walk:export:'+i,'primary')}
+ ${btn('All surveys','walk:list','outline')}${btn('Delete draft','walk:remove:'+i,'tiny')}`}`);
+ if(place>=0)$('walkMap').onclick=e=>{
+  e.stopPropagation();
+  const svg=$('walkMap'),matrix=svg.getScreenCTM(); if(!matrix)return;
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+  const {project,k}=GymScan.geometry(r),origin=project([0,0]);
+  const next=structuredClone(walks),pin=next[i].pins[place];
+  pin.point=[(p.x-origin[0])/k,(p.y-origin[1])/k];pin.verified=false;
+  if(persistWalks(next))editWalkPin(i,place);else dialog('Unable to save','Check device storage.');
+ };
+}
+function editWalkPin(i,j){
+ const p=walks[i].pins[j];
+ dialog('Equipment '+(j+1),`
+  <p>${esc(p.basis)} · ${p.sightings} sightings · ${Math.floor(p.seconds)}s</p>
+  <small>Read the actual plate before confirming. A series name, QR sticker or similar shape alone cannot verify an exact model. Leave unknown fields empty.</small>
+  ${['type','make','model'].map((key,k)=>`<label>${['Equipment type','Manufacturer','Model'][k]}<input id="pin-${key}" maxlength="85" value="${esc(p[key])}"></label>`).join('')}
+  <label>Link to a workout station<select id="pin-station" ${walks[i].example?'disabled':''}><option value="">Unlinked</option>
+  ${defaults.map(id=>`<option value="${id}" ${id===p.station?'selected':''}>${id} · ${stations[id][0]}</option>`).join('')}</select></label>
+  <small>${walks[i].example?'Sample entries cannot be linked to workout stations.':'A checked link adds this equipment’s details to its station guide. It leaves the workout layout unchanged.'}</small>
+  <label class="flex"><input type="checkbox" id="pin-check" ${p.verified?'checked':''}> I checked this entry on site</label>
+  <p role="alert" id="walkError"></p>
+  ${btn('Save entry','walk:save:'+i+':'+j,'primary')}${btn('Save and place on map','walk:place:'+i+':'+j,'outline')}
+  ${btn('Back to map','walk:show:'+i)}${btn('Remove duplicate','walk:drop:'+i+':'+j,'tiny')}`);
+}
+function walkAction(name,x,y){
+ const i=Number(x),j=Number(y),r=walks[i];
+ if(name==='start'){if(native){sheet.close();native.postMessage({kind:'walk'});}return;}
+ if(name==='list'){walkLibrary();return;}
+ if(name==='example'){
+  const fake={id:'example',level:1,zone:'Sample · invented positions',path:[[0,0],[0,2],[1,3],[3,3],[4,3],[6,3],[7,2],[7,0]],
+   planes:[[[-1,0],[-1,5]],[[-1,5],[8,5]],[[8,5],[8,0]],[[1,0],[6,0]]],
+   observations:[['Keiser','M3'],['Keiser','M3'],['Octane','PRO4700'],['Life Fitness','Chest Press'],['Leg press'],[]].map((lines,k)=>({
+    lines,point:[[0.4,4],[1.7,4],[3.5,4],[5.1,4],[6.7,4],null][k],seconds:k*5+2,manual:!lines.length}))};
+  const run=GymScan.build(fake);run.example=true;
+  const found=walks.findIndex(x=>x.example);
+  if(found>=0){showWalk(found);return;}
+  if(persistWalks([run,...walks]))showWalk(0);else dialog('Unable to save','Check device storage.');
+  return;
+ }
+ if(name==='catalog'){
+  dialog('2025 City inventory','<p>Maintenance counts · verify current stock on site.</p>'+
+   GymScan.inventory.map(([t,n])=>'<div class="line"><span>'+esc(t)+'</span><strong>'+n+'</strong></div>').join('')+
+   link('https://www.surrey.ca/sites/default/files/media/tender_docs/RFQ-2025-038-Fitness-Equipment-Maintenance-and-Repairs.pdf#page=32','Surrey maintenance list')+
+   btn('Surveys','walk:list','outline'));return;
+ }
+ if(!r)return;
+ if(name==='show'){showWalk(i);return;}
+ if(name==='edit'){editWalkPin(i,j);return;}
+ if(name==='export'){
+  const json=JSON.stringify({format:'optiyou-walk-1',run:r});
+  if(native){native.postMessage({kind:'walkExport',json});return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='Optiyou-walk.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return;
+ }
+ if(name==='remove'||name==='drop'){
+  dialog(name==='remove'?'Delete this draft?':'Remove this entry?',btn('Confirm deletion','walk:'+(name==='remove'?'delete':'erase')+':'+i+':'+j,'primary')+btn('Cancel','walk:show:'+i,'outline'));return;
+ }
+ const next=structuredClone(walks),draft=next[i];
+ if(name==='add')draft.pins.push({type:'',make:'',model:'',basis:'Manual',point:null,seconds:0,verified:false,station:'',sightings:0});
+ if(name==='delete')next.splice(i,1);
+ if(name==='erase')draft.pins.splice(j,1);
+ if(name==='save'||name==='place'){
+  const p=draft.pins[j];
+  for(const key of ['type','make','model'])p[key]=$('pin-'+key).value.trim();
+  p.verified=$('pin-check').checked;p.station=r.example?'':$('pin-station').value;
+  if(p.verified&&!p.type){$('walkError').textContent='Enter an equipment type first.';return;}
+  if(p.verified&&p.station&&next.some(run=>run.pins.some(a=>a!==p&&a.verified&&a.station===p.station))){
+   $('walkError').textContent='That station already has a checked entry. Unlink it first.';return;
+  }
+ }
+ if(!persistWalks(next)){dialog('Unable to save','Check device storage.');return;}
+ if(name==='delete')walkLibrary();
+ else if(name==='add')editWalkPin(i,draft.pins.length-1);
+ else showWalk(i,name==='place'?j:-1);
+}

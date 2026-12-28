@@ -116,3 +116,5 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
 .slot10{left:64%;top:78%}
 .slot11{left:82%;top:78%}
 .action .details{display:block}
+#walkMap{display:block;max-height:46dvh;cursor:crosshair}
+#pin-check{width:22px;min-height:22px;accent-color:var(--dark)}
