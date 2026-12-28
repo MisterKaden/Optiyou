@@ -2,12 +2,10 @@ import SwiftUI
 
 @main
 struct OptiyouApp: App {
-    @StateObject private var store = AppStore()
-
     var body: some Scene {
         WindowGroup {
-            AppRootView()
-                .environmentObject(store)
+            GymHome()
+                .tint(Color(red: 0.05, green: 0.31, blue: 0.18))
         }
     }
 }

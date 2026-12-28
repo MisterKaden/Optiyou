@@ -27,6 +27,14 @@
 		DF4BA4C01510344D037F0CDD /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 565FCA2C45AC30F3FC5E0B39 /* SearchView.swift */; };
 		F6DD3F71CE4D500EC340744E /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC324385F86D5E8B2CA96919 /* OnboardingView.swift */; };
 		FC48C0B7F9C5F6263FB7C909 /* SavedProductsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEEA3EBE980B2954984CDCCF /* SavedProductsView.swift */; };
+		DA0C00000000000000000020 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000000 /* index.html */; };
+		DA0C00000000000000000021 /* gym-1.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000001 /* gym-1.js */; };
+		DA0C00000000000000000022 /* gym-data-1.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000002 /* gym-data-1.js */; };
+		DA0C00000000000000000023 /* gym-art-1.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000003 /* gym-art-1.js */; };
+		DA0C00000000000000000024 /* gym-1.css in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000004 /* gym-1.css */; };
+		DA0C00000000000000000025 /* gym-1.svg in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000005 /* gym-1.svg */; };
+		DA0C00000000000000000026 /* GymHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000006 /* GymHome.swift */; };
+		DA0C00000000000000000027 /* GymSetSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000007 /* GymSetSheet.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -63,12 +71,21 @@
 		E80A7161F5FBDCE55587F5FA /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		EC324385F86D5E8B2CA96919 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		FF79DE55AA322B054EA36746 /* OptiyouAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptiyouAPIClient.swift; sourceTree = "<group>"; };
+		DA0C00000000000000000000 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "../public/index.html"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000001 /* gym-1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-1.js"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000002 /* gym-data-1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-data-1.js"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000003 /* gym-art-1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-art-1.js"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000004 /* gym-1.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "../public/gym-1.css"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000005 /* gym-1.svg */ = {isa = PBXFileReference; lastKnownFileType = image.svg; path = "../public/gym-1.svg"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000006 /* GymHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Optiyou/Gym/GymHome.swift"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000007 /* GymSetSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Optiyou/Gym/GymSetSheet.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		07F69DD08C4E19ED59BEB7DD = {
 			isa = PBXGroup;
 			children = (
+				DA0C00000000000000000040 /* Gym */,
 				1533F5CD1BB34C9829354C8D /* Optiyou */,
 				AD70FB675C192064B11F9B2B /* OptiyouTests */,
 				8208A5008C7F74FA107A1A80 /* Products */,
@@ -175,6 +192,21 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
+		DA0C00000000000000000040 /* Gym */ = {
+			isa = PBXGroup;
+			children = (
+				DA0C00000000000000000000 /* index.html */,
+				DA0C00000000000000000001 /* gym-1.js */,
+				DA0C00000000000000000002 /* gym-data-1.js */,
+				DA0C00000000000000000003 /* gym-art-1.js */,
+				DA0C00000000000000000004 /* gym-1.css */,
+				DA0C00000000000000000005 /* gym-1.svg */,
+				DA0C00000000000000000006 /* GymHome.swift */,
+				DA0C00000000000000000007 /* GymSetSheet.swift */,
+			);
+			name = Gym;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -201,6 +233,7 @@
 			buildConfigurationList = 6A4D2CE66B8341CB64E995CC /* Build configuration list for PBXNativeTarget "Optiyou" */;
 			buildPhases = (
 				C627393CC3A76D7870814A47 /* Sources */,
+				DA0C00000000000000000041 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -244,6 +277,22 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		DA0C00000000000000000041 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA0C00000000000000000020 /* index.html in Resources */,
+				DA0C00000000000000000021 /* gym-1.js in Resources */,
+				DA0C00000000000000000022 /* gym-data-1.js in Resources */,
+				DA0C00000000000000000023 /* gym-art-1.js in Resources */,
+				DA0C00000000000000000024 /* gym-1.css in Resources */,
+				DA0C00000000000000000025 /* gym-1.svg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		C347C3ED85489A6CCDCCF677 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -257,6 +306,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DA0C00000000000000000026 /* GymHome.swift in Sources */,
+				DA0C00000000000000000027 /* GymSetSheet.swift in Sources */,
 				7BA0E7E5B0A874730420BAF8 /* AppRootView.swift in Sources */,
 				DCECF88644450D8C527FF3F6 /* AppStore.swift in Sources */,
 				CBF773069B08357C901B724B /* CompareView.swift in Sources */,

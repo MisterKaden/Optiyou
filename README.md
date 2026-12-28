@@ -1,6 +1,10 @@
 # Optiyou
 
-Optiyou is the Cloudflare Worker-backed website for `optiyou.co`.
+Plan and log a workout around the equipment at Cloverdale Recreation Centre in Surrey, BC. This is a pilot with a draft floor layout and simulated availability. See the [research, evidence limits and site survey](docs/cloverdale-pilot.md).
+
+Open `public/index.html` for the static planner or serve the public directory for consistent browser storage. The app and website share these versioned files. Bump asset filenames together with HTML and iOS resource references whenever changing a published immutable asset. Workout data stays local. Clearing app or site storage removes it.
+
+Run `node --test checks/gym.test.cjs` for the gym model and resource checks.
 
 ## Develop
 
@@ -10,22 +14,22 @@ npx wrangler d1 migrations apply optiyou-core --local
 npm run dev
 ```
 
-## Platform
+## Existing scanner services
 
-Optiyou is now scaffolded as a Cloudflare-first product intelligence platform for U.S./Canada packaged food. The main Worker exposes `/v1/scan`, product lookup, scoring, contribution/upload, AI ask, methodology, StoreKit notification, and admin API surfaces. The storage split is D1 for structured truth, R2 for artifacts, KV for hot product cards and config, Queues for async ingestion, Analytics Engine for usage signals, Workers AI/AI Gateway for extraction and explanations, and Vectorize for the evidence graph.
+The retained Worker was scaffolded as a Cloudflare-first product intelligence platform for U.S./Canada packaged food. The main Worker exposes `/v1/scan`, product lookup, scoring, contribution/upload, AI ask, methodology, StoreKit notification, and admin API surfaces. The storage split is D1 for structured truth, R2 for artifacts, KV for hot product cards and config, Queues for async ingestion, Analytics Engine for usage signals, Workers AI/AI Gateway for extraction and explanations, and Vectorize for the evidence graph.
 
 Architecture details live in `docs/platform-architecture.md`. D1 migrations live in `migrations/`.
 
 ## iOS
 
-The SwiftUI app lives in `ios/` and is generated with XcodeGen.
+The SwiftUI app in `ios/` opens the bundled workout planner in WKWebView. Native SwiftUI handles set entry and CSV export. The app uses local storage, separate from the browser. Open the checked-in project directly, or regenerate with XcodeGen.
 
 ```bash
 xcodegen generate --spec ios/project.yml
 open ios/Optiyou.xcodeproj
 ```
 
-Core product scoring is deterministic and covered by unit tests in `ios/OptiyouTests`.
+The previous scanner code and scoring tests remain for compatibility. The gym experience never initializes the scanner or its API client. Run the app on an iOS 17+ simulator and test native set entry, restart recovery, file export and exercise links before distribution.
 
 ## Verify
 

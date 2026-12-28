@@ -16,16 +16,24 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: Optiyou
+      - path: ../public/index.html
+        buildPhase: resources
+      - path: ../public/gym-1.js
+        buildPhase: resources
+      - path: ../public/gym-data-1.js
+        buildPhase: resources
+      - path: ../public/gym-art-1.js
+        buildPhase: resources
+      - path: ../public/gym-1.css
+        buildPhase: resources
+      - path: ../public/gym-1.svg
+        buildPhase: resources
     info:
       path: Optiyou/Info.plist
       properties:
         CFBundleDisplayName: Optiyou
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        NSCameraUsageDescription: "Optiyou uses the camera to scan food labels and barcodes."
-        NSPhotoLibraryUsageDescription: "Optiyou can use selected label photos for missing product contributions."
-        OPTIYOU_API_BASE_URL: "$(OPTIYOU_API_BASE_URL)"
-        OPTIYOU_API_ACCESS_TOKEN: "$(OPTIYOU_API_ACCESS_TOKEN)"
         UILaunchScreen:
           UIColorName: ""
         UISupportedInterfaceOrientations:
