@@ -102,6 +102,7 @@ function workout(){
  <div class="board">${floor()}<section class="panel order">
  <h2>${complete?'All sets logged':'Exercise order'}</h2>
  ${s.started?`<progress value="${s.logs.length}" max="${total()}" aria-label="Sets completed"></progress>`:''}
+ ${workoutCoach()}
  <div class="timer" id="timer" hidden></div>
  ${s.items.map(exerciseRow).join('')}${!s.started&&JSON.stringify(s.items)!==JSON.stringify(s.plans[s.selected].items)?btn('Restore saved plan','restore','full tiny'):''}</section></div>`;
 }
@@ -251,6 +252,11 @@ function handle(act){
  case 'collection':queryText='';filterKey='all';collectionView(i);return;
  case 'returnCollection':collectionView(i);return;
  case 'filter':filterKey=b;collectionView(i);return;
+ case 'track':trackView(i);return;
+ case 'saveTrack':saveProgram(s,tracks[i]);render();trackView(i);return;
+ case 'path':pathView(i);return;
+ case 'response':if(checkPractice(s,i,b))render();pathView(i);return;
+ case 'reviewed':if(paused(s,i)){lastPractice(s,i).reviewed=true;render();}pathView(i);return;
  case 'recovery':recoveryView(i);return;
  case 'recoverPlan':recoveryPreview(i);return;
  case 'recoverStep':recoveryStep(i,+b);return;
@@ -260,7 +266,7 @@ function handle(act){
   if(!completeRecovery(s,i))return;
   save();render();
   dialog('Recovery complete',`<p>${recoveryPlans[i].name} · ${volatile?'Saved for this visit only':'Saved in Progress'}</p>
-  <p>Check how you feel later and tomorrow morning. Pause and seek advice if symptoms worsen. Keep following any limits set by your clinician.</p>
+  <p>Return to Progress tomorrow morning to record how you feel. Pause and seek advice if symptoms worsen. Keep following any limits set by your clinician.</p>
   ${btn('View progress','tab:3','primary')}${btn('Done','close','outline')}`);return;
  case 'program':programView(i);return;
  case 'session':sessionView(i,+b);return;

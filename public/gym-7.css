@@ -354,3 +354,14 @@ dialog progress{width:100%}
  .filters button{font-size:13px;padding-inline:3px}
 }
 @media(max-width:355px){.filters button{font-size:12px}.focusCards .action small{font-size:11px}}
+
+.programsCard{background:#f3f5f7}
+.programsCard .ico:first-child{color:#353f4a}
+.bodyAreas{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.bodyAreas button{min-width:0;font-size:12px;min-height:42px;white-space:normal;line-height:1.15}
+.guideMove .number{display:grid;place-items:center;background:#eff4fc;color:#2259a8;border-radius:50%;height:29px;min-width:29px;font-size:14px;font-weight:600}
+.reply{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.reply button{flex:1 0 auto}
+.coach{border-bottom:1px solid var(--line);font-size:14px}
+.coach summary{color:#2259a8;font-weight:600}
+@media(max-width:375px){.bodyAreas{grid-template-columns:repeat(3,1fr)}}

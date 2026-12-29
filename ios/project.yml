@@ -31,17 +31,17 @@ targets:
         buildPhase: resources
       - path: ../public/index.html
         buildPhase: resources
-      - path: ../public/gym-6.js
+      - path: ../public/gym-7.js
         buildPhase: resources
-      - path: ../public/gym-data-6.js
+      - path: ../public/gym-data-7.js
         buildPhase: resources
       - path: ../public/gym-art-4.js
         buildPhase: resources
-      - path: ../public/gym-6.css
+      - path: ../public/gym-7.css
         buildPhase: resources
       - path: ../public/gym-2.svg
         buildPhase: resources
-      - path: ../public/gym-guide-6.js
+      - path: ../public/gym-guide-7.js
         buildPhase: resources
     info:
       path: Optiyou/Info.plist

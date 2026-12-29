@@ -13,11 +13,11 @@
 		B7D2A51EAE7FE6C0261F165F /* ScoringEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 413F41F42BB1A9E87FC974D0 /* ScoringEngine.swift */; };
 		D220FEFE2E24FD2426B04D17 /* ScoringEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E128BA79D9CDA1C3901D5AC /* ScoringEngineTests.swift */; };
 		DA0C00000000000000000020 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000000 /* index.html */; };
-		DA0C00000000000000000021 /* gym-6.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000001 /* gym-6.js */; };
-		DA0C00000000000000000062 /* gym-guide-6.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000052 /* gym-guide-6.js */; };
-		DA0C00000000000000000022 /* gym-data-6.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000002 /* gym-data-6.js */; };
+		DA0C00000000000000000021 /* gym-7.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000001 /* gym-7.js */; };
+		DA0C00000000000000000062 /* gym-guide-7.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000052 /* gym-guide-7.js */; };
+		DA0C00000000000000000022 /* gym-data-7.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000002 /* gym-data-7.js */; };
 		DA0C00000000000000000023 /* gym-art-4.js in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000003 /* gym-art-1.js */; };
-		DA0C00000000000000000024 /* gym-6.css in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000004 /* gym-6.css */; };
+		DA0C00000000000000000024 /* gym-7.css in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000004 /* gym-7.css */; };
 		DA0C00000000000000000025 /* gym-2.svg in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000005 /* gym-2.svg */; };
 		DA0C00000000000000000094 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000084 /* Assets.xcassets */; };
 		DA0C00000000000000000093 /* gym-equipment-2.webp in Resources */ = {isa = PBXBuildFile; fileRef = DA0C00000000000000000083 /* gym-equipment-2.webp */; };
@@ -62,11 +62,11 @@
 		EC324385F86D5E8B2CA96919 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		FF79DE55AA322B054EA36746 /* OptiyouAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptiyouAPIClient.swift; sourceTree = "<group>"; };
 		DA0C00000000000000000000 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "../public/index.html"; sourceTree = SOURCE_ROOT; };
-		DA0C00000000000000000001 /* gym-6.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-6.js"; sourceTree = SOURCE_ROOT; };
-		DA0C00000000000000000052 /* gym-guide-6.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-guide-6.js"; sourceTree = SOURCE_ROOT; };
-		DA0C00000000000000000002 /* gym-data-6.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-data-6.js"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000001 /* gym-7.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-7.js"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000052 /* gym-guide-7.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-guide-7.js"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000002 /* gym-data-7.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-data-7.js"; sourceTree = SOURCE_ROOT; };
 		DA0C00000000000000000003 /* gym-art-4.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "../public/gym-art-1.js"; sourceTree = SOURCE_ROOT; };
-		DA0C00000000000000000004 /* gym-6.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "../public/gym-6.css"; sourceTree = SOURCE_ROOT; };
+		DA0C00000000000000000004 /* gym-7.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = "../public/gym-7.css"; sourceTree = SOURCE_ROOT; };
 		DA0C00000000000000000005 /* gym-2.svg */ = {isa = PBXFileReference; lastKnownFileType = image.svg; path = "../public/gym-2.svg"; sourceTree = SOURCE_ROOT; };
 		DA0C00000000000000000084 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Optiyou/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
 		DA0C00000000000000000083 /* gym-equipment-2.webp */ = {isa = PBXFileReference; lastKnownFileType = image.webp; path = "../public/gym-equipment-2.webp"; sourceTree = SOURCE_ROOT; };
@@ -191,11 +191,11 @@
 			isa = PBXGroup;
 			children = (
 				DA0C00000000000000000000 /* index.html */,
-				DA0C00000000000000000001 /* gym-6.js */,
-				DA0C00000000000000000052 /* gym-guide-6.js */,
-				DA0C00000000000000000002 /* gym-data-6.js */,
+				DA0C00000000000000000001 /* gym-7.js */,
+				DA0C00000000000000000052 /* gym-guide-7.js */,
+				DA0C00000000000000000002 /* gym-data-7.js */,
 				DA0C00000000000000000003 /* gym-art-4.js */,
-				DA0C00000000000000000004 /* gym-6.css */,
+				DA0C00000000000000000004 /* gym-7.css */,
 				DA0C00000000000000000005 /* gym-2.svg */,
 				DA0C00000000000000000084 /* Assets.xcassets */,
 				DA0C00000000000000000083 /* gym-equipment-2.webp */,
@@ -284,11 +284,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				DA0C00000000000000000020 /* index.html in Resources */,
-				DA0C00000000000000000021 /* gym-6.js in Resources */,
-				DA0C00000000000000000062 /* gym-guide-6.js in Resources */,
-				DA0C00000000000000000022 /* gym-data-6.js in Resources */,
+				DA0C00000000000000000021 /* gym-7.js in Resources */,
+				DA0C00000000000000000062 /* gym-guide-7.js in Resources */,
+				DA0C00000000000000000022 /* gym-data-7.js in Resources */,
 				DA0C00000000000000000023 /* gym-art-4.js in Resources */,
-				DA0C00000000000000000024 /* gym-6.css in Resources */,
+				DA0C00000000000000000024 /* gym-7.css in Resources */,
 				DA0C00000000000000000025 /* gym-2.svg in Resources */,
 				DA0C00000000000000000094 /* Assets.xcassets in Resources */,
 				DA0C00000000000000000093 /* gym-equipment-2.webp in Resources */,

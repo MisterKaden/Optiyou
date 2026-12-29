@@ -80,6 +80,41 @@ for(const ex of ['wideDB','rowDB','neutral','squeeze'])hand.add(ex);
 for(const ex of ['singleRow','wideDB','singlePress'])side.add(ex);
 for(const ex of ['pushup','kneeling'])unloaded.add(ex);
 
+movement('risePress','C1 C2','Low cable press','Upward press',10,'With your back to a low pulley, bring a light handle to your lower chest. Stagger your feet.','Press forward, up and inward to just below eye level. Return along the same path.','Avoid leaning back or letting your elbow drift behind the ribs.');
+movement('dropPress','C1 C2','High cable press','Downward press',10,'Face away from a high pulley with a light handle beside your chest. Step forward and brace.','Press down and across toward the opposite front pocket. Return slowly.','Stay tall and keep the front of your shoulder comfortable.');
+movement('plus','M1','Quadruped push-up plus','Serratus',10,'On a stable padded floor, set hands under shoulders and knees under hips.','Keep elbows straight. Press the floor away until the shoulder blades spread, then ease back to neutral.','Keep the neck long. Avoid rounding the whole spine to reach farther.');
+movement('slide','M1','Forearm wall slide','Upward rotation',8,'Find clear wall space near the mats. Place forearms on the wall at shoulder width, elbows below shoulder height.','Press lightly into the wall. Slide up as far as comfortable, reach gently and slide down.','Avoid flaring your ribs or forcing the hands overhead.');
+movement('proneY','M1','Prone Y raise','Lower traps',8,'Lie face down on a firm mat, forehead on a folded towel. Reach diagonally overhead with thumbs up.','Lift the hands a little, pause for a breath and lower slowly. Use a shorter reach if needed.','Keep chest and forehead supported. Skip painful overhead ranges.');
+movement('cShrug','C1 C2','Low cable shrug','Scapular elevation',12,'Stand near a low pulley with a single handle beside your thigh. Keep the cable clear of your feet.','Lift the shoulder vertically, pause and ease it back down. Switch sides.','Keep the head still and avoid leaning away from the pulley.');
+movement('scaption','D1','Thumbs-up raise','Front delts',10,'Stand with light weights and thumbs up. Angle your arms slightly forward of your sides.','Raise smoothly toward shoulder height and slowly retrace the arc.','Keep the trunk quiet and avoid shrugging or forcing height.');
+movement('cuff','D2','Side-lying external rotation','Shoulder rotation',10,'Lie securely on your side on a wide flat bench. Support your head. Tuck a towel under the top elbow, bent 90 degrees. Start unloaded.','Turn the forearm up while keeping the elbow on the towel. Lower over three seconds.','Avoid rolling backward. Use a floor mat instead if the bench is narrow.');
+movement('ropeCurl','C1 C2','Rope hammer curl','Neutral curl',10,'Hold a low rope with palms facing. Stand tall with elbows beside the ribs.','Curl both ends toward your shoulders with thumbs up. Lower together.','Avoid rocking back or bending your wrists.');
+movement('reverseCurl','D1','Overhand curl','Overhand curl',10,'Stand with very light dumbbells in front of the thighs, palms back.','Keep knuckles up as you curl toward the lower chest. Lower slowly.','Use less weight than a regular curl. Avoid folding at the wrists.');
+movement('supportCurl','D2','Supported curl','Elbow flexion',10,'Sit with feet wide. Brace the back of one upper arm against the inner thigh with the elbow free.','Turn the palm up, curl the weight, pause and lower under control.','Keep your torso still. Avoid snapping the elbow straight.');
+movement('overTri','C1 C2','Overhead rope extension','Elbow extension',12,'Face away from a high cable, rope ends beside your head. Step forward with light tension and hinge slightly.','With upper arms by your ears, straighten the elbows forward and return slowly.','Skip if overhead reach is uncomfortable. Avoid letting the rope pull your trunk back.');
+movement('wExt','D2','Wrist extension','Wrist extension',12,'Sit and support one forearm on your thigh, palm down, hand past the knee. Start very light.','Lift the back of your hand, pause and lower smoothly.','Avoid lifting the forearm or tightening your grip excessively.');
+movement('wFlex','D2','Wrist curl','Wrist flexion',12,'Sit with one forearm resting on the thigh, palm up and wrist just past your knee.','Curl the palm up toward the forearm and lower slowly.','Keep fingers closed around a light handle. Avoid bouncing at the bottom.');
+movement('grip','D1','Dumbbell grip holds','Grip',5,'Stand tall with a manageable dumbbell in each hand, clear of people and obstacles.','Close both hands firmly for five seconds. Set the weights down with a hip hinge between reps.','Keep breathing and stop well before the handles slip.');
+movement('split','D1','Split squat','Lunge',8,'Use a stable staggered stance with feet hip width apart and back heel up. Start unloaded.','Bend both knees and lower straight down. Drive through the front foot to rise. Finish one side before switching.','Keep the front knee tracking with the toes and avoid wobbling.');
+movement('walkout','M1','Bridge walkout','Knee flexion',5,'Lie on a clear, nonslip floor with heels under knees. Raise into a low bridge.','Walk the heels two small steps out, then pull them back in and lower. Count one trip as a rep.','Keep hips level. Shorten the step if your pelvis drops. Stop for cramps.');
+movement('dig','M1','Heel-dig bridge','Hip extension',10,'Lie on your back, heels a little farther from your hips than in a normal bridge. Lift toes gently.','Press heels down and draw them toward you without sliding. Lift hips slightly, pause and lower.','Avoid arching or gripping with the toes.');
+movement('inner','M1','Side-lying adduction','Hip adduction',10,'Lie on one side, lower leg straight and top foot resting in front of that knee.','Raise the bottom leg a short way, pause and slowly lower.','Keep your pelvis stacked. Avoid swinging the leg.');
+movement('outer','M1','Side-lying abduction','Hip abduction',12,'Lie on one side, bottom knee bent, top leg straight in line with your body.','Reach the top heel away, lift the leg a little and lower slowly.','Avoid rolling the pelvis or turning the toes up.');
+movement('deadBug','M1','Dead bug','Anti-extension',8,'Lie face up, arms toward ceiling, hips and knees bent at right angles.','Exhale as you lower one heel and reach the opposite arm back. Return, then switch sides.','Shorten the reach if your ribs flare or your back arches.');
+movement('dog','M1','Bird dog','Trunk stability',8,'Start on hands and knees on a firm floor. Brace gently.','Extend one leg and the opposite arm. Pause, return slowly and alternate.','Reach long rather than high. Avoid rotating at the waist.');
+movement('sideLift','M1','Bent-knee side bridge','Lateral stability',8,'Lie on your side with knees bent and elbow directly under your shoulder.','Press down through forearm and knees. Lift hips into line with shoulders and knees, then lower gently.','Avoid rolling forward or hanging on your shoulder.');
+movement('tap','M1','Quadruped shoulder tap','Anti-rotation',8,'Start on hands and knees, wrists under shoulders. Widen the knees a little.','Lift one hand to tap the opposite shoulder, replace it and alternate.','Keep your belt line level. Use smaller hand lifts if needed.');
+for(const ex of ['scaption','cuff','reverseCurl','supportCurl','wExt','wFlex','grip','split'])hand.add(ex);
+for(const ex of ['risePress','dropPress','cShrug','cuff','supportCurl','wExt','wFlex','split','inner','outer','deadBug','dog','sideLift','tap'])side.add(ex);
+for(const ex of ['plus','slide','proneY','walkout','dig','inner','outer','deadBug','dog','sideLift','tap'])unloaded.add(ex);
+const controlOnly=new Set(['rotate','cuff','wrist','jab']);
+movement('march','M1','Standing march','Hip flexion',8,'Stand tall on level ground beside a stable support. Rest a hand on it.','Lift one knee to a comfortable height, pause two seconds and lower without rocking. Alternate legs.','Avoid leaning back or pushing through a pinch.');
+movement('seatedMarch','D2','Seated march','Hip flexion',8,'Sit tall on a steady bench, feet flat under knees. Place both hands beside you.','Lift one thigh slightly, hold for two seconds, lower quietly and alternate.','Stop before the back rounds or you feel pinching.');
+side.add('march');side.add('seatedMarch');unloaded.add('march');unloaded.add('seatedMarch');
+
+function restSeconds(item){
+ return item.reps<=6&&['squat','leg','press','rdl','ohp','dbs','lat','row','dbr','machine','neutral'].includes(item.ex)?180:90;
+}
 const defaults=Object.keys(stations);
 const plans=[
  {name:'Full body',items:[['R1','squat'],['W1','row'],['D2','press'],['C2','curl']]},
@@ -124,11 +159,12 @@ function record(s,index,load,reps,unit,now=Date.now()){
  if(!item||!s.started||!Number.isFinite(load)||load<0||load>3000||!Number.isInteger(reps)||reps<1||reps>999||
    !['kg','lb'].includes(unit)||s.logs.filter(l=>l.index===index).length>=item.sets)return false;
  s.logs.push({index,id:item.id,ex:item.ex,load,reps,unit,time:now});
- s.unit=unit;s.rest=now+90000;return true;
+ s.unit=unit;s.rest=now+restSeconds(item)*1000;return true;
 }
 function finish(s){
  if(!s.logs.length)return;
- s.history.unshift({name:s.plans[s.selected].name,logs:s.logs,started:s.started,end:Date.now()});
+ const complete=s.logs.length===s.items.reduce((n,it)=>n+it.sets,0)&&s.logs.every(l=>l.id===s.items[l.index]?.id&&l.ex===s.items[l.index]?.ex);
+ s.history.unshift({complete,recipe:complete?JSON.stringify(s.items):null,name:s.plans[s.selected].name,logs:s.logs,started:s.started,end:Date.now()});
  s.items=structuredClone(s.plans[s.selected].items);s.logs=[];s.started=0;s.rest=0;
 }
 if(typeof module!=='undefined')module.exports={fresh,stations,exercises,restoreTraining,alternatives,swap,record,finish};
