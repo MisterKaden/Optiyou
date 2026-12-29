@@ -56,13 +56,13 @@ struct WalkSurveyView: View {
                     Text("Level 2").tag(2)
                 }.pickerStyle(.segmented)
                 TextField("Zone name, e.g. window racks", text: $options.zone)
-                Toggle("Record silent video", isOn: $options.clipEnabled)
+                Toggle("Keep a temporary silent video", isOn: $options.clipEnabled)
             }
             Section("Before you start") {
-                Text("Scan one empty zone at a time for up to three minutes. Keep people and reflections out of frame. Never film in changing rooms or washrooms.")
+                Text("Scan one empty zone at a time for up to three minutes. Stop if anyone enters the frame, including in mirrors. Never film in changing rooms or washrooms.")
                 Text("Walk slowly in portrait. Stop at each machine and centre its exercise name, brand and model plate for two seconds. Use Mark for missing labels.")
                 Text(scanner.lidar ? "LiDAR can estimate label positions. Mirrors, glass and narrow rails can give inaccurate readings." : "No LiDAR detected. The path and surfaces can be mapped. Machine locations will need manual placement.")
-                Text("Processing stays on this device. Export the silent video before closing if you need a copy. Check all suggestions before use.")
+                Text("Processing stays on this device. If the space is shared, cancel and choose a camera-free sketch under Surveys.")
                 Toggle("I have permission and the zone is empty", isOn: $options.approved)
             }
             if let error = scanner.problem { Text(error).foregroundStyle(.red) }
@@ -112,7 +112,7 @@ struct WalkSurveyView: View {
                         if success { dismiss() }
                         else { scanner.problem = "Unable to save locally. Check storage and try again." }
                     }
-                } catch { scanner.problem = "Unable to encode scan. Export the video before discarding." }
+                } catch { scanner.problem = "Could not prepare this scan. Try saving again." }
             }.disabled(saving || scanner.reading)
         }
     }

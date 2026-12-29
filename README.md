@@ -1,12 +1,12 @@
 # Optiyou
 
-Plan and log a workout around the equipment at Cloverdale Recreation Centre in Surrey, BC. This is a pilot with a draft floor layout and simulated availability. See the [research, evidence limits and site survey](docs/cloverdale-pilot.md).
+Plan and log a workout around the equipment at Cloverdale Recreation Centre in Surrey, BC. The floor layout is illustrative. Optiyou does not collect or display machine occupancy. Use Swap to choose another station or Do later to continue with the next exercise. See the [research, evidence limits and site survey](docs/cloverdale-pilot.md).
 
 Open `public/index.html` for the static planner or serve the public directory for consistent browser storage. The app and website share these versioned files. Bump asset filenames together with HTML and iOS resource references whenever changing a published immutable asset. Workout data stays local. Clearing app or site storage removes it.
 
 Run `node --test checks/gym.test.cjs` for the gym model and resource checks.
 
-See the [iPhone walkthrough guide and Cloverdale source records](docs/walkthrough.md) for the experimental AR capture flow. The web planner includes a simulated survey and local JSON review.
+See the [iPhone walkthrough guide and Cloverdale source records](docs/walkthrough.md) for the experimental AR capture flow. The web and iPhone planners support camera-free sketches, a sample survey and local JSON review.
 
 ## Develop
 

@@ -141,7 +141,7 @@ final class WalkCapture {
     var level = 1
     var zone = ""
     var approved = false
-    var clipEnabled = true
+    var clipEnabled = false
     var status = ""
     var clip: URL?
     var elapsed = 0

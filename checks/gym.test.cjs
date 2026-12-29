@@ -5,28 +5,36 @@ const vm = require('node:vm');
 const path = require('node:path');
 const read = f => fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const ctx = {module:{exports:{}},structuredClone};
-vm.runInNewContext(read('public/gym-data-1.js'),ctx);
-const {fresh,stations,exercises,status,alternatives,swap,move,record,finish}=ctx.module.exports;
-test('Only two squat racks. No invented availability outside the demo',()=>{
- const s=fresh();s.demo=false;
- assert.equal(s.slots.filter(id=>id&&stations[id][1]==='rack').length,2);
- for (const id of s.slots.filter(Boolean)) assert.equal(status(s,id),'unknown');
+vm.runInNewContext(read('public/gym-data-3.js'),ctx);
+const {fresh,stations,exercises,restoreTraining,alternatives,swap,move,record,finish}=ctx.module.exports;
+test('Existing members keep plans, personal records and maps while old pilot reports are discarded',()=>{
+ const s=fresh();s.started=10;s.notes.R1='Seat 2';s.coordinates={R1:[25,38]};
+ assert.ok(record(s,0,100,8,'lb'));finish(s);
+ s.started=20;assert.ok(record(s,0,105,8,'lb'));
+ const restored=restoreTraining({...s,demo:true,reports:{R1:{state:'busy',time:Date.now()}}});
+ assert.deepEqual(JSON.parse(JSON.stringify(restored)),JSON.parse(JSON.stringify(s)));
+ assert.equal('reports' in restored,false);assert.equal('demo' in restored,false);
+ assert.equal('status' in ctx.module.exports,false);
 });
-test('Offers the other rack before a variation and skips busy equipment',()=>{
- const s=fresh(),time=Date.now();
+test('Swaps use exercise compatibility and layout only. No report can block a set',()=>{
+ const s=fresh();s.started=1;s.reports={R1:{state:'busy'},R2:{state:'out'}};
+ assert.equal(s.slots.filter(id=>id&&stations[id][1]==='rack').length,2);
  assert.equal(alternatives(s,0)[0].id,'R2');
- s.reports.R2={state:'busy',time};
- assert.equal(alternatives(s,0)[0].ex,'dbs');
- assert.equal(swap(s,0,'R2','squat'),false);
+ assert.equal(alternatives(s,0)[1].ex,'dbs');
+ assert.ok(alternatives(s,0).every(option=>!('state' in option)));
  assert.equal(swap(s,0,'C1','curl'),false);
- s.reports.D1={state:'out',time};
- assert.equal(alternatives(s,0).length,0);
- assert.equal(status(s,'R2',time+300000),'unknown');
- assert.equal(status(s,'D1',time+300000),'out');
+ assert.equal(record(s,0,100,8,'lb'),true);
+ assert.ok(swap(s,0,'R2','squat'));assert.ok(record(s,0,105,8,'lb'));
+ assert.ok(record(s,0,110,8,'lb'));assert.equal(swap(s,0,'D1','dbs'),false);
+});
+test('Planner has no machine reporting controls, state polling or simulated labels',()=>{
+ for(const file of ['public/index.html','public/gym-3.js','public/gym-3.css','public/gym-data-3.js']){
+  assert.doesNotMatch(read(file),/\b(?:busy|out of service|in use|check on arrival|availability|available|demo|blocked)\b|\.reports\b|status\(s,/i);
+ }
 });
 test('Switch after a set retains station, exercise, units and original routine',()=>{
  const s=fresh();s.started=1;
- assert.equal(record(s,0,100,8,'lb'),false);
+ 
  assert.ok(swap(s,0,'R2','squat'));assert.ok(record(s,0,105,8,'lb'));
  assert.ok(swap(s,0,'D1','dbs'));assert.ok(record(s,0,12,7,'kg'));
  assert.equal(s.items[0].sets,3);assert.equal(s.items[0].reps,8);
@@ -56,7 +64,7 @@ test('All movements have form guidance, and both build descriptions bundle the s
  }
 });
 const survey={module:{exports:{}},crypto:require('node:crypto')};
-vm.runInNewContext(read('public/gym-scan-1.js'),survey);
+vm.runInNewContext(read('public/gym-scan-3.js'),survey);
 const scan=survey.module.exports;
 const example=(observations)=>scan.build({id:'sample',zone:'Test',level:1,path:[[0,0],[4,3]],planes:[[[0,0],[0,2]]],observations});
 const at=(x,seconds,lines=['Octane','PRO4700'])=>({seconds,point:x===null?null:[x,1],lines,manual:false});
@@ -97,7 +105,7 @@ test('Import rejects malformed geometry and strips local station checks',()=>{
  run.path.push([1,'<script>']);assert.throws(()=>scan.validate({format:'optiyou-walk-1',run}));
 });
 test('Every map spot, model and rendered image has a corresponding resource',()=>{
- const css=read('public/gym-2.css');
+ const css=read('public/gym-3.css');
  for(const id of Object.keys(stations))assert.ok(css.includes('.model-'+id+'{background-position:'));
  fresh().slots.forEach((_,i)=>assert.ok(css.includes('.pos'+i+'{left:')));
  const files=[...css.matchAll(/url\((gym-[^)]+\.webp)\)/g)].map(m=>m[1]);
@@ -117,4 +125,21 @@ test('App icon has an opaque 1024px RGB master and a compiled asset catalog',()=
  assert.equal(png[25],2);
  assert.ok(read('ios/Optiyou.xcodeproj/project.pbxproj').includes('Assets.xcassets in Resources'));
  assert.ok(read('ios/project.yml').includes('APPICON_NAME: AppIcon'));
+});
+
+test('Sketch coordinates stay fixed as entries are added, saved and re-imported',()=>{
+ const run=scan.sketch('  Racks  ',1);
+ assert.equal(run.zone,'Racks');assert.equal(run.path.length+run.planes.length,0);
+ const point=[29,75];
+ assert.deepEqual(scan.geometry(run).project(point),point);
+ run.pins.push({type:'Bench',make:'',model:'',basis:'Manual',point,sightings:0,seconds:0,station:'D2',verified:true});
+ const restored=scan.validate(JSON.parse(JSON.stringify({format:'optiyou-walk-1',run})));
+ assert.equal(restored.sketch,true);assert.deepEqual(scan.geometry(restored).project(restored.pins[0].point),point);
+ assert.equal(restored.pins[0].station,'');assert.equal(restored.pins[0].verified,false);
+ run.pins[0].point=[420,1];assert.throws(()=>scan.validate({format:'optiyou-walk-1',run}));
+ assert.throws(()=>scan.sketch('  ',1));assert.throws(()=>scan.sketch('zone',3));
+});
+test('The native scanner starts with video off and requires permission and an empty zone',()=>{
+ assert.match(read('ios/Optiyou/Gym/WalkCapture.swift'),/var clipEnabled = false/);
+ assert.match(read('ios/Optiyou/Gym/WalkSurveyView.swift'),/I have permission and the zone is empty/);
 });

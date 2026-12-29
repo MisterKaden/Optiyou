@@ -26,9 +26,9 @@ struct GymSetSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    Text(entry.name).font(.title.bold())
-                    Label("Station \(entry.id) · Set \(entry.number)", systemImage: "dumbbell")
-                    Text("Previous here · \(entry.previous)").foregroundStyle(.secondary)
+                    Text(entry.name).font(.title.weight(.semibold))
+                    Label("Station \(entry.id) · Set \(entry.number) of \(entry.sets)", systemImage: "dumbbell")
+                    Text("Last set here · \(entry.previous)").foregroundStyle(.secondary)
                 }
                 Section {
                     Picker("Units", selection: $unit) {
@@ -61,6 +61,6 @@ struct GymSetSheet: View {
 }
 
 #Preview {
-    GymSetSheet(entry: .init(id: "D1", ex: "dbs", name: "Dumbbell squat", index: 0,
+    GymSetSheet(entry: .init(id: "D1", ex: "dbs", name: "Dumbbell squat", index: 0, sets: 3,
                             number: 1, target: 8, unit: "lb", previous: "25 lb × 8", perHand: true)) { _, _, _ in }
 }

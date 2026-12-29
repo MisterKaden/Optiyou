@@ -107,7 +107,13 @@ const GymScan=(()=>{
   }
   return {id:raw.id,zone:raw.zone,level:raw.level,date:Date.now(),path:raw.path,planes:raw.planes,pins};
  }
+ function sketch(zone,level){
+  if(!zone.trim()||![1,2].includes(level))throw Error('Choose a zone and floor');
+  return {id:crypto.randomUUID(),zone:zone.trim().slice(0,80),level,date:Date.now(),sketch:true,path:[],planes:[],pins:[]};
+ }
  function geometry(run){
+  // A manual sketch has a fixed, unitless canvas. Adding a pin cannot rescale prior positions.
+  if(run.sketch)return {project:p=>p,k:1};
   const all=run.path.concat(run.planes.flat(),run.pins.map(p=>p.point).filter(Boolean));
   const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
   const left=xs.length?Math.min(...xs):0,top=ys.length?Math.min(...ys):0;
@@ -130,8 +136,9 @@ const GymScan=(()=>{
    return {type:p.type,make:p.make,model:p.model,point:p.point,basis:p.basis,seconds:p.seconds,
     sightings:p.sightings,verified:false,station:''};
   });
-  return {id:crypto.randomUUID(),example:r.example===true,level:r.level,zone:r.zone,date:r.date,path:r.path,planes:r.planes,pins};
+  if(r.sketch===true&&(r.path.length||r.planes.length||pins.some(p=>p.point&&(p.point[0]<0||p.point[0]>360||p.point[1]<0||p.point[1]>270))))throw Error('Bad sketch');
+  return {id:crypto.randomUUID(),sketch:r.sketch===true,example:r.example===true,level:r.level,zone:r.zone,date:r.date,path:r.path,planes:r.planes,pins};
  }
- return {inventory,identify,build,geometry,validate};
+ return {inventory,identify,build,geometry,validate,sketch};
 })();
 if(typeof module!=='undefined')module.exports=GymScan;

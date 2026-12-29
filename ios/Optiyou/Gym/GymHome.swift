@@ -7,6 +7,7 @@ struct GymSetRequest: Decodable, Identifiable {
     let ex: String
     let name: String
     let index: Int
+    let sets: Int
     let number: Int
     let target: Int
     let unit: String

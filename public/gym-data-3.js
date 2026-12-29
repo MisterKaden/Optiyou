@@ -32,32 +32,33 @@ const plans=[
  {name:'Dumbbell circuit',items:[['D1','dbs'],['D2','press'],['D1','dbc'],['D2','dbr']]}
 ].map(p=>({name:p.name,items:p.items.map(([id,ex])=>({id,ex,sets:3,reps:8}))}));
 function fresh(){
- return {plans,selected:0,items:structuredClone(plans[0].items),slots:defaults.concat([null,null,null,null]),
-  notes:{},reports:{},demo:true,started:0,logs:[],history:[],unit:'lb',rest:0};
+ return {plans:structuredClone(plans),selected:0,items:structuredClone(plans[0].items),slots:defaults.concat([null,null,null,null]),
+  notes:{},started:0,logs:[],history:[],unit:'lb',rest:0};
 }
-function status(s,id,now=Date.now()){
- const report=s.reports[id];
- if(report) return report.state==='out'||now-report.time<300000 ? report.state:'unknown';
- if(!s.demo)return 'unknown';
- return id==='R1'?'busy':['R2','D1','D2','C1','P1'].includes(id)?'open':'unknown';
+// Allowlist training fields so old pilot reports are discarded on first load.
+function restoreTraining(raw){
+ const state=fresh();
+ if(!raw||!Array.isArray(raw.plans)||!raw.plans[raw.selected]||!raw.items?.length||!Array.isArray(raw.slots))return state;
+ for(const key of [...Object.keys(state),'coordinates'])if(Object.hasOwn(raw,key))state[key]=raw[key];
+ return state;
 }
-function alternatives(s,index,now=Date.now()){
+function alternatives(s,index){
+ if(!s.items[index])return [];
  const item=s.items[index], group=exercises[item.ex][1];
  const options=[];
  for(const id of s.slots){
   if(!id||id===item.id)continue;
-  const state=status(s,id,now);
-  if(state==='busy'||state==='out')continue;
   for(const ex of stations[id][2]){
    if(exercises[ex][1]!==group)continue;
    const same=ex===item.ex;
    const level=Math.floor(s.slots.indexOf(id)/12)===Math.floor(s.slots.indexOf(item.id)/12);
-   options.push({id,ex,state,same,level,score:(same?8:0)+(state==='open'?4:0)+(level?2:0)+(stations[id][3]?1:0)});
+   options.push({id,ex,same,level,score:(same?4:0)+(level?2:0)+(stations[id][3]?1:0)});
   }
  }
  return options.sort((a,b)=>b.score-a.score);
 }
 function swap(s,index,id,ex){
+ if(!s.items[index]||s.logs.filter(l=>l.index===index).length>=s.items[index].sets)return false;
  if(!alternatives(s,index).some(a=>a.id===id&&a.ex===ex))return false;
  Object.assign(s.items[index],{id,ex});return true;
 }
@@ -69,7 +70,7 @@ function move(s,id,pos){
 function record(s,index,load,reps,unit,now=Date.now()){
  const item=s.items[index];
  if(!item||!s.started||!Number.isFinite(load)||load<0||load>3000||!Number.isInteger(reps)||reps<1||reps>999||
-   !['kg','lb'].includes(unit)||s.logs.filter(l=>l.index===index).length>=item.sets||['busy','out'].includes(status(s,item.id,now)))return false;
+   !['kg','lb'].includes(unit)||s.logs.filter(l=>l.index===index).length>=item.sets)return false;
  s.logs.push({index,id:item.id,ex:item.ex,load,reps,unit,time:now});
  s.unit=unit;s.rest=now+90000;return true;
 }
@@ -78,4 +79,4 @@ function finish(s){
  s.history.unshift({name:s.plans[s.selected].name,logs:s.logs,started:s.started,end:Date.now()});
  s.items=structuredClone(s.plans[s.selected].items);s.logs=[];s.started=0;s.rest=0;
 }
-if(typeof module!=='undefined')module.exports={fresh,stations,exercises,status,alternatives,move,swap,record,finish};
+if(typeof module!=='undefined')module.exports={fresh,stations,exercises,restoreTraining,alternatives,move,swap,record,finish};
