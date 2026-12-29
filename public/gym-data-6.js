@@ -63,6 +63,23 @@ movement('pallof','C1 C2','Anti-rotation press','Anti-rotation',10,'Stand side-o
 
 movement('rotate','C1 C2','Cable external rotation','Shoulder rotation',15,'Set a light cable at elbow height. Hold it in your far hand with the elbow bent at your side.','Rotate the forearm outward through a comfortable arc and return slowly. Switch sides.','Keep the upper arm still. Avoid twisting your torso.');
 movement('jab','C1 C2','Serratus cable punch','Serratus',12,'Face away from a low cable, light handle in one hand. Stagger your stance.','Press forward and slightly up, then reach a little farther with the shoulder blade. Return in control.','Avoid shrugging or rotating your trunk.');
+// Additional options for single-station and focused sessions.
+movement('straight','C1 C2','Straight-arm pulldown','Lat isolation',12,'Face a high pulley with a rope or bar. Step back slightly and soften your elbows.','Bring your arms down toward your thighs in an arc. Let them rise slowly.','Keep the elbow angle steady and avoid folding at the waist.');
+movement('singleRow','C1 C2','Standing cable row','Horizontal pull',10,'Set a handle at lower chest height. Stand facing the cable with one foot forward.','Pull one elbow toward the ribs. Let the shoulder blade travel forward on the return. Switch sides.','Keep your hips facing the pulley. Avoid leaning away from the cable.');
+movement('wideDB','D2','Wide-elbow dumbbell row','Rear delts',12,'Brace one hand on a stable bench and stand with feet apart. Hold a light weight in the other hand.','Draw the elbow out and back toward the upper ribs. Lower slowly and repeat on the other side.','Avoid twisting the trunk or raising the elbow above shoulder level.');
+movement('reverseFly','C1','Cable reverse fly','Rear delts',12,'Stand centred between shoulder-height pulleys, holding the opposite handle in each hand. Use light resistance.','Open your arms with soft elbows until they line up with your trunk. Slowly return.','Keep cables clear of your neck. Avoid pulling your arms behind you.');
+movement('rowDB','D1','Two-dumbbell row','Horizontal pull',10,'Hold a dumbbell in each hand. Hinge at your hips with knees soft and brace your trunk.','Row both weights toward the lower ribs. Lower while keeping the same torso angle.','Stop if you cannot hold the hinge. Avoid snapping upright.');
+movement('cablePress','C1','Standing cable press','Horizontal push',10,'Face away from two chest-height handles with a staggered stance. Start light with hands near your chest.','Press forward and slightly inward. Return slowly until the elbows reach the torso.','Keep your feet planted. Avoid letting the cables drag your shoulders back.');
+movement('singlePress','C1 C2','One-arm cable press','Horizontal push',10,'Face away from a chest-height pulley. Use a stable split stance and hold one handle beside your chest.','Press straight ahead with a steady trunk. Bring the handle back under control and switch sides.','Avoid letting the cable turn your hips or pull the elbow behind your trunk.');
+movement('midFly','C1','Chest-height cable fly','Chest fly',12,'Set both pulleys around chest height. Step forward with a staggered stance and softly bent elbows.','Sweep your arms together in front of your chest. Reverse slowly until the arms are level with the torso.','Avoid locking the elbows or stretching deeply behind the shoulders.');
+movement('neutral','D2','Neutral-grip bench press','Horizontal push',10,'Lie on the bench with feet supported and palms facing each other. Begin with light dumbbells.','Lower with elbows near the ribs in a comfortable range. Press evenly above the chest.','Avoid bouncing the arms at the bottom or letting the wrists fold.');
+movement('pushup','M1','Push-up','Horizontal push',8,'Use a clear, firm floor area by the mat, away from edges. Place hands slightly wider than the shoulders.','Brace from shoulders to heels, lower your chest as one unit, then press the floor away.','Avoid sagging at the hips or forcing depth. Use the kneeling version if needed.');
+movement('kneeling','M1','Kneeling push-up','Horizontal push',8,'Use a stable padded floor space with hands just outside shoulder width. Keep a line from knees to shoulders.','Lower the chest between your hands and press back up, moving hips and shoulders together.','Avoid folding at the hips or pushing through wrist or shoulder discomfort.');
+movement('squeeze','D2','Dumbbell squeeze press','Horizontal push',10,'Lie on a flat bench with two light, flat-sided dumbbells held together over your chest.','Keep gentle inward pressure while lowering and pressing above the chest.','Use stable, matching weights. Keep them away from the face and avoid a maximal squeeze.');
+for(const ex of ['wideDB','rowDB','neutral','squeeze'])hand.add(ex);
+for(const ex of ['singleRow','wideDB','singlePress'])side.add(ex);
+for(const ex of ['pushup','kneeling'])unloaded.add(ex);
+
 const defaults=Object.keys(stations);
 const plans=[
  {name:'Full body',items:[['R1','squat'],['W1','row'],['D2','press'],['C2','curl']]},
@@ -70,7 +87,7 @@ const plans=[
  {name:'Dumbbell circuit',items:[['D1','dbs'],['D2','press'],['D1','dbc'],['D2','dbr']]}
 ].map(p=>({name:p.name,items:p.items.map(([id,ex])=>({id,ex,sets:3,reps:8}))}));
 function fresh(){
- return {goal:'strength',plans:structuredClone(plans),selected:0,items:structuredClone(plans[0].items),slots:defaults.concat([null,null,null,null]),
+ return {recovery:[],goal:'strength',plans:structuredClone(plans),selected:0,items:structuredClone(plans[0].items),slots:defaults.concat([null,null,null,null]),
   notes:{},started:0,logs:[],history:[],unit:'lb',rest:0};
 }
 // Allowlist training fields so old pilot reports are discarded on first load.
@@ -79,6 +96,7 @@ function restoreTraining(raw){
  if(!raw||!Array.isArray(raw.plans)||!raw.plans[raw.selected]||!raw.items?.length||!Array.isArray(raw.slots))return state;
  for(const key of Object.keys(state))if(key!=='slots'&&Object.hasOwn(raw,key))state[key]=raw[key];
  if(!['strength','growth'].includes(state.goal))state.goal='strength';
+ state.recovery=Array.isArray(state.recovery)?state.recovery.filter(x=>typeof x?.name==='string'&&Number.isFinite(x.time)):[];
  return state;
 }
 function alternatives(s,index){

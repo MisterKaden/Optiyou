@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const read = f => fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const ctx = {module:{exports:{}},structuredClone};
-vm.runInNewContext(read('public/gym-data-5.js'),ctx);
+vm.runInNewContext(read('public/gym-data-6.js'),ctx);
 const {fresh,stations,exercises,restoreTraining,alternatives,swap,record,finish}=ctx.module.exports;
 test('Existing members keep plans, personal records and notes while old pilot reports are discarded',()=>{
  const s=fresh();s.started=10;s.notes.R1='Seat 2';
@@ -28,7 +28,7 @@ test('Swaps use exercise compatibility and layout only. No report can block a se
  assert.ok(record(s,0,110,8,'lb'));assert.equal(swap(s,0,'D1','dbs'),false);
 });
 test('Planner has no machine reporting controls, state polling or simulated labels',()=>{
- for(const file of ['public/index.html','public/gym-5.js','public/gym-5.css','public/gym-data-5.js']){
+ for(const file of ['public/index.html','public/gym-6.js','public/gym-6.css','public/gym-data-6.js']){
   assert.doesNotMatch(read(file),/\b(?:busy|out of service|in use|check on arrival|availability|available|demo|blocked)\b|\.reports\b|status\(s,/i);
  }
 });
@@ -59,7 +59,7 @@ test('All movements have form guidance, and both build descriptions bundle the s
  }
 });
 test('Every map spot, model and rendered image has a corresponding resource',()=>{
- const css=read('public/gym-5.css');
+ const css=read('public/gym-6.css');
  for(const id of Object.keys(stations))assert.ok(css.includes('.model-'+id+'{background-position:'));
  fresh().slots.forEach((_,i)=>assert.ok(css.includes('.pos'+i+'{left:')));
  const files=[...css.matchAll(/url\((gym-[^)]+\.webp)\)/g)].map(m=>m[1]);
@@ -81,11 +81,11 @@ test('App icon has an opaque 1024px RGB master and a compiled asset catalog',()=
  assert.ok(read('ios/project.yml').includes('APPICON_NAME: AppIcon'));
 });
 
-vm.runInNewContext(read('public/gym-guide-5.js'),ctx);
-const {startingTarget,memberCue,programs,muscles,saveSession,saveProgram,side,hand,unloaded}=vm.runInNewContext(
- '({startingTarget,memberCue,programs,muscles,saveSession,saveProgram,side,hand,unloaded})',ctx);
+vm.runInNewContext(read('public/gym-guide-6.js'),ctx);
+const {startingTarget,memberCue,catalog,collections,completeRecovery,recoveryPlans,drills,programs,muscles,saveSession,saveProgram,side,hand,unloaded}=vm.runInNewContext(
+ '({startingTarget,memberCue,catalog,collections,completeRecovery,recoveryPlans,drills,programs,muscles,saveSession,saveProgram,side,hand,unloaded})',ctx);
 test('Member surfaces contain no camera permission, capture route, mapping editor or field collection',()=>{
- for(const f of ['ios/Optiyou/Info.plist','ios/project.yml','ios/Optiyou/Gym/GymHome.swift','ios/Optiyou.xcodeproj/project.pbxproj','public/index.html','public/gym-5.js','public/gym-data-5.js','public/gym-guide-5.js','public/gym-5.css','public/gym-art-4.js']){
+ for(const f of ['ios/Optiyou/Info.plist','ios/project.yml','ios/Optiyou/Gym/GymHome.swift','ios/Optiyou.xcodeproj/project.pbxproj','public/index.html','public/gym-6.js','public/gym-data-6.js','public/gym-guide-6.js','public/gym-6.css','public/gym-art-4.js']){
   assert.doesNotMatch(read(f),/NSCamera|WalkCapture|walk:|Survey|ScannerView|ARSession|placeStation|walkExport|gym-scan|\.walks\.|camera|walkMap|coordinates|type="file"/i,f);
  }
 });
@@ -103,7 +103,7 @@ test('Each training area has goal-specific advice and only offers loggable exerc
 
 });
 test('Each editable workout can run to completion and retain each logged movement',()=>{
- const sessions=programs.flatMap(p=>p.sessions); assert.equal(sessions.length,8);
+ const sessions=catalog.flatMap(p=>p.sessions); assert.equal(sessions.length,38);
  for(const session of sessions){
   assert.ok(session.overview&&session.name);
   const s=fresh();assert.ok(saveSession(s,session));s.started=20;
@@ -137,15 +137,15 @@ test('Side, load and bodyweight conventions agree with the native bridge',()=>{
  assert.ok(unloaded.has('bridge'));
  for(const key of ['perHand','perSide','unloaded']){
   assert.ok(read('ios/Optiyou/Gym/GymHome.swift').includes('let '+key+': Bool'));
-  assert.ok(read('public/gym-5.js').includes(key+':'));
+  assert.ok(read('public/gym-6.js').includes(key+':'));
   assert.ok(read('ios/Optiyou/Gym/GymSetSheet.swift').includes('entry.'+key));
  }
 });
 test('Training material is self-contained and the only external destination is the facility',()=>{
- for(const file of ['public/gym-data-5.js','public/gym-guide-5.js','docs/training-guide.md']){
+ for(const file of ['public/gym-data-6.js','public/gym-guide-6.js','docs/training-guide.md']){
   assert.doesNotMatch(read(file),/https?:|<iframe|<video|\bwatch\?v=|\bembed\b/i,file);
  }
- const app=read('public/gym-5.js');
+ const app=read('public/gym-6.js');
  assert.deepEqual(Array.from(app.matchAll(/https?:\/\/([^/]+)/g),m=>m[1]),['www.surrey.ca']);
  assert.ok(read('ios/Optiyou/Gym/GymHome.swift').includes('let hosts = ["www.surrey.ca"]'));
 });
@@ -182,4 +182,45 @@ test('Progression checks the same station, exercise, set pattern, units and load
  assert.match(result(),/fell short/);
  s.history[0].logs.pop();
  assert.match(result(),/different set pattern/);
+});
+test('Each targeted collection has a short option, both goals and distinct exercise orders',()=>{
+ assert.equal(collections.length,3);
+ const recipes=new Set();
+ for(const p of collections){
+  assert.equal(p.sessions.length,10);
+  assert.equal(new Set(p.sessions.map(x=>x.goal)).size,2);
+  assert.ok(p.sessions.some(x=>x.items.reduce((total,it)=>total+it.sets,0)<=6));
+  for(const x of p.sessions){
+   const state=fresh();
+   assert.ok(saveSession(state,x));
+   assert.equal(state.goal,x.goal);
+   recipes.add(x.items.map(it=>it.ex).join(' '));
+  }
+ }
+ assert.equal(recipes.size,30);
+});
+test('Recovery guide has complete cues and stays separate from workouts, personal bests and progression',()=>{
+ assert.equal(recoveryPlans.length,10);
+ const s=fresh();
+ const original=JSON.stringify(s);
+ recoveryPlans.forEach((plan,i)=>{
+  assert.ok(plan.focus&&plan.equipment&&plan.steps.length>=2);
+  for(const key of plan.steps)assert.equal(drills[key].filter(Boolean).length,4);
+  assert.ok(completeRecovery(s,i,1000+i));
+ });
+ assert.equal(s.recovery.length,10);
+ assert.equal(restoreTraining(s).recovery[0].name,recoveryPlans[9].name);
+ assert.equal(JSON.stringify({...s,recovery:[]}),original);
+ assert.equal(completeRecovery(s,999),false);
+ s.started=100;
+ assert.equal(completeRecovery(s,0),false);
+ assert.equal(s.recovery.length,10);
+});
+test('Previous member state keeps its plans, logs and goal with no fabricated recovery activity',()=>{
+ const s=fresh();delete s.recovery;s.started=1;s.goal='growth';record(s,0,65,8,'kg');
+ const restored=restoreTraining(s);
+ assert.equal(restored.recovery.length,0);
+ assert.deepEqual(restored.logs,s.logs);
+ assert.deepEqual(restored.plans,s.plans);
+ assert.equal(restored.goal,'growth');
 });

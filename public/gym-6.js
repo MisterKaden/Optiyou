@@ -183,7 +183,7 @@ function review(i){
 function routines(){
  return `<div class="summary"><div><h1>Plans</h1><div class="details">${s.plans.length} saved on this device</div></div>${btn(icon('plus')+'New plan','edit:-1','primary')}</div>
  ${s.started?'<p class="sessionNote">Finish your workout before changing the active plan.</p>':''}
- ${programCards()}<h2 class="saved">Saved plans</h2>
+ ${focusedCards()}${programCards()}<h2 class="saved">Saved plans</h2>
  <div class="list">${s.plans.map((p,i)=>`<section class="panel routine"><h2>${esc(p.name)}</h2>
  <p class="sub">${p.items.length} ${p.items.length===1?'exercise':'exercises'} · ${p.items.reduce((n,it)=>n+it.sets,0)} sets${i===s.selected?' · Selected':''}</p>
  ${p.items.map(it=>btn(thumb(it.id)+`<span class="grow">${itemName(it)}<small>${stations[it.id][0]}</small></span><span class="targetCount">${it.sets} × ${it.reps}${side.has(it.ex)?'<small>per side</small>':''}</span>`,'station:'+it.id+':'+it.ex,'action planrow','Guide for '+itemName(it))).join('')}
@@ -208,7 +208,7 @@ sheet.addEventListener('input',e=>{
 function progress(){
  const all=s.history.flatMap(h=>h.logs);
  const title=`<div class="summary"><div><h1>Progress</h1><p class="details">${amount(s.history.length,'workout')} · ${amount(all.length,'set')}</p></div></div>`;
- if(!all.length)return title+`<section class="panel emptyHistory"><div class="artwork">${thumb(s.items[0].id)}</div>
+ if(!all.length)return title+recoveryHistory()+`<section class="panel emptyHistory"><div class="artwork">${thumb(s.items[0].id)}</div>
  <div><h2>Your first workout</h2><p>Save a workout to see your lifts, best loads and completed sets here.</p>
  ${btn(s.started?'Resume workout':'Go to workout','tab:0','primary')}</div></section>`;
  const key=l=>l.id+':'+l.ex,keys=[...new Set(all.map(key))];
@@ -221,7 +221,7 @@ function progress(){
  <div class="stats">${[['Latest',values[0].max],['Personal best',best]].map(([label,num])=>`<div><small>${label}</small><strong>${fmt(num)} <span>${unloaded.has(exercise)?'reps':s.unit}</span></strong></div>`).join('')}</div>
  <div class="chart">${values.slice(0,6).reverse().map((v,i,a)=>`<div class="bar">${fmt(v.max)}<svg height="${Math.max(2,Math.round(93*v.max/(best||1)))}"><rect width="100%" height="100%" rx="3" fill="${i===a.length-1?'#205de8':'#ccd6e9'}"/></svg>${date(v.t)}</div>`).join('')}</div>
  <small>Up to six recent workouts at this station.${hand.has(exercise)?' Load is per hand.':''}</small></section>
- <section class="panel stack"><h2>History</h2>${s.history.map((h,i)=>btn(`<span class="grow">${esc(h.name)}<small>${date(h.end)} · ${Math.max(1,Math.round((h.end-h.started)/60000))} min · ${amount(h.logs.length,'set')}</small></span>`+icon('right'),'history:'+i,'action item history')).join('')}</section></div>`;
+ <section class="panel stack"><h2>History</h2>${s.history.map((h,i)=>btn(`<span class="grow">${esc(h.name)}<small>${date(h.end)} · ${Math.max(1,Math.round((h.end-h.started)/60000))} min · ${amount(h.logs.length,'set')}</small></span>`+icon('right'),'history:'+i,'action item history')).join('')}</section></div>`+recoveryHistory();
 }
 
 function render(previous){
@@ -248,6 +248,20 @@ function handle(act){
  }
  case 'principles':principles();return;
  case 'muscle':libraryDetail(i);return;
+ case 'collection':queryText='';filterKey='all';collectionView(i);return;
+ case 'returnCollection':collectionView(i);return;
+ case 'filter':filterKey=b;collectionView(i);return;
+ case 'recovery':recoveryView(i);return;
+ case 'recoverPlan':recoveryPreview(i);return;
+ case 'recoverStep':recoveryStep(i,+b);return;
+ case 'recoverStop':
+  dialog('Session stopped',`<p>No recovery session was logged.</p><p>${precautions}</p><p class="safety">${urgent}</p>${btn('Done','close','primary')}`);return;
+ case 'recoverFinish':
+  if(!completeRecovery(s,i))return;
+  save();render();
+  dialog('Recovery complete',`<p>${recoveryPlans[i].name} · ${volatile?'Saved for this visit only':'Saved in Progress'}</p>
+  <p>Check how you feel later and tomorrow morning. Pause and seek advice if symptoms worsen. Keep following any limits set by your clinician.</p>
+  ${btn('View progress','tab:3','primary')}${btn('Done','close','outline')}`);return;
  case 'program':programView(i);return;
  case 'session':sessionView(i,+b);return;
  case 'saveProgram':{
@@ -256,7 +270,7 @@ function handle(act){
   render();programView(i);return;
  }
  case 'useSession':
-  if(!saveSession(s,programs[i].sessions[+b]))return;
+  if(!saveSession(s,catalog[i].sessions[+b]))return;
   tab=0;large=false;zoom=0;focusItem(0);window.scrollTo(0,0);break;
  case 'gym':gym();return;
  case 'tab':large=false;zoom=0;tab=i;window.scrollTo(0,0);break;

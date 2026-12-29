@@ -323,3 +323,34 @@ small+.guideMove{margin-top:12px}
 .guideTools{margin-bottom:4px}
 .soft p+small{display:block;margin-top:10px}
 @media(max-width:360px){.group.goal button{font-size:13px;padding-inline:6px}}
+
+/* Focused sessions and guided recovery */
+.discover{margin:0 0 28px}
+.focusCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
+.focusCards .action,.recoveryCard{border:1px solid var(--line);padding:10px 18px 10px 8px;border-radius:14px}
+.focusCards strong,.recoveryCard strong{letter-spacing:-.035em;font-size:20px}
+.focusCards .thumb{max-width:104px}
+.recoveryCard{padding:18px 22px;background:#eff4fc;border:0;gap:17px}
+.recoveryCard .ico:first-child{color:#2259a8;width:30px;height:30px}
+.recoveryHistory{margin-bottom:26px}
+.recoveryHistory p{margin:8px 0 16px}
+.recoveryHistory .guideMove strong{white-space:normal;text-align:left}
+.filters button{flex:1;min-height:40px;padding:5px;white-space:nowrap}
+.drill summary{padding:13px 0}
+.drill p{padding:6px 0}
+.drill p:last-child{padding-bottom:14px}
+.safety{font-size:15px;border-left:3px solid #ce903c;padding:4px 0 4px 12px;color:#493514;line-height:1.5}
+dialog progress{width:100%}
+@media(max-width:800px){
+ .focusCards{gap:7px;margin:11px 0}
+ .focusCards .action{display:flex;flex-direction:column;padding:6px 0 12px;gap:1px;text-align:center}
+ .focusCards .ico{display:none}
+ .focusCards .thumb{width:76%;max-width:98px}
+ .focusCards strong{font-size:16px}
+ .focusCards .action small{font-size:12px}
+ .recoveryCard{padding:13px;gap:10px}
+ .recoveryCard .ico:first-child{width:24px}
+ .recoveryCard strong{font-size:17px}
+ .filters button{font-size:13px;padding-inline:3px}
+}
+@media(max-width:355px){.filters button{font-size:12px}.focusCards .action small{font-size:11px}}
