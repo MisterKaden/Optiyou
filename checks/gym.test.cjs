@@ -28,7 +28,7 @@ test('Swaps use exercise compatibility and layout only. No report can block a se
  assert.ok(record(s,0,110,8,'lb'));assert.equal(swap(s,0,'D1','dbs'),false);
 });
 test('Planner has no machine reporting controls, state polling or simulated labels',()=>{
- for(const file of ['public/index.html','public/gym-7.js','public/gym-7.css','public/gym-data-7.js']){
+ for(const file of ['public/index.html','public/gym-8.js','public/gym-8.css','public/gym-data-7.js']){
   assert.doesNotMatch(read(file),/\b(?:busy|out of service|in use|check on arrival|availability|available|demo|blocked)\b|\.reports\b|status\(s,/i);
  }
 });
@@ -59,7 +59,7 @@ test('All movements have form guidance, and both build descriptions bundle the s
  }
 });
 test('Every map spot, model and rendered image has a corresponding resource',()=>{
- const css=read('public/gym-7.css');
+ const css=read('public/gym-8.css');
  for(const id of Object.keys(stations))assert.ok(css.includes('.model-'+id+'{background-position:'));
  fresh().slots.forEach((_,i)=>assert.ok(css.includes('.pos'+i+'{left:')));
  const files=[...css.matchAll(/url\((gym-[^)]+\.webp)\)/g)].map(m=>m[1]);
@@ -81,11 +81,11 @@ test('App icon has an opaque 1024px RGB master and a compiled asset catalog',()=
  assert.ok(read('ios/project.yml').includes('APPICON_NAME: AppIcon'));
 });
 
-vm.runInNewContext(read('public/gym-guide-7.js'),ctx);
+vm.runInNewContext(read('public/gym-guide-8.js'),ctx);
 const {startingTarget,memberCue,catalog,collections,completeRecovery,recoveryPlans,drills,programs,muscles,saveSession,saveProgram,side,hand,unloaded}=vm.runInNewContext(
  '({startingTarget,memberCue,catalog,collections,completeRecovery,recoveryPlans,drills,programs,muscles,saveSession,saveProgram,side,hand,unloaded})',ctx);
 test('Member surfaces contain no camera permission, capture route, mapping editor or field collection',()=>{
- for(const f of ['ios/Optiyou/Info.plist','ios/project.yml','ios/Optiyou/Gym/GymHome.swift','ios/Optiyou.xcodeproj/project.pbxproj','public/index.html','public/gym-7.js','public/gym-data-7.js','public/gym-guide-7.js','public/gym-7.css','public/gym-art-4.js']){
+ for(const f of ['ios/Optiyou/Info.plist','ios/project.yml','ios/Optiyou/Gym/GymHome.swift','ios/Optiyou.xcodeproj/project.pbxproj','public/index.html','public/gym-8.js','public/gym-data-7.js','public/gym-guide-8.js','public/gym-8.css','public/gym-art-4.js']){
   assert.doesNotMatch(read(f),/NSCamera|WalkCapture|walk:|Survey|ScannerView|ARSession|placeStation|walkExport|gym-scan|\.walks\.|camera|walkMap|coordinates|type="file"/i,f);
  }
 });
@@ -137,15 +137,15 @@ test('Side, load and bodyweight conventions agree with the native bridge',()=>{
  assert.ok(unloaded.has('bridge'));
  for(const key of ['perHand','perSide','unloaded']){
   assert.ok(read('ios/Optiyou/Gym/GymHome.swift').includes('let '+key+': Bool'));
-  assert.ok(read('public/gym-7.js').includes(key+':'));
+  assert.ok(read('public/gym-8.js').includes(key+':'));
   assert.ok(read('ios/Optiyou/Gym/GymSetSheet.swift').includes('entry.'+key));
  }
 });
 test('Training material is self-contained and the only external destination is the facility',()=>{
- for(const file of ['public/gym-data-7.js','public/gym-guide-7.js','docs/training-guide.md']){
+ for(const file of ['public/gym-data-7.js','public/gym-guide-8.js','docs/training-guide.md']){
   assert.doesNotMatch(read(file),/https?:|<iframe|<video|\bwatch\?v=|\bembed\b/i,file);
  }
- const app=read('public/gym-7.js');
+ const app=read('public/gym-8.js');
  assert.deepEqual(Array.from(app.matchAll(/https?:\/\/([^/]+)/g),m=>m[1]),['www.surrey.ca']);
  assert.ok(read('ios/Optiyou/Gym/GymHome.swift').includes('let hosts = ["www.surrey.ca"]'));
 });
@@ -294,4 +294,59 @@ test('Control drills never advise an automatic jump in resistance',()=>{
   s.history=[1,2].map(()=>({logs:[{id,ex,index:0,load:1,reps:8,unit:'kg'}]}));
   assert.match(memberCue(s,id,ex).cue,/very light/);
  }
+});
+
+const atlasCtx={atob};
+for(let i=1;i<=6;i++)vm.runInNewContext(read('public/gym-atlas-'+i+'.js'),atlasCtx);
+const anatomy=vm.runInNewContext(read('public/gym-motion-1.js')+'\nmakeAtlas(optiMeshes)',atlasCtx);
+test('All atlas triangles refer to actual vertices and every muscle guide has a visible target',()=>{
+ assert.equal(anatomy.keys.length,195);
+ for(const k of anatomy.keys){
+  const {p,t,normal,n}=anatomy.load(k);
+  assert.ok(n>0&&t.length%3===0&&t.every(index=>index<n));
+  assert.ok(p.every(Number.isFinite)&&normal.every(Number.isFinite));
+ }
+ const f=anatomy.frame(165,170);
+ assert.equal(anatomy.targets.length,muscles.length);
+ muscles.forEach((m,i)=>{
+  const s=anatomy.atlasPose(i);
+  assert.equal(anatomy.aspectNames[i],m.name);
+  f.render(s,{mode:s.mode,quality:0});
+  assert.ok(f.ids.filter(k=>s.ids.includes(Math.abs(k))).length>100,m.name);
+ });
+});
+test('The joint centre stays fixed and motion preserves rigid bone distances',()=>{
+ const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+ assert.equal(anatomy.studies.length,6);
+ for(const s of anatomy.studies){
+  assert.ok(Math.abs(Math.hypot(...s.axis)-1)<1e-6);
+  for(const frac of [0,.25,.5,.75,1]){
+   const theta=frac*s.arc;
+   assert.ok(dist(s.pivot,anatomy.spin(s,theta,...s.pivot,1))<1e-5);
+   for(const [m] of anatomy.chosenMeshes(s,'bones',0)){
+    const q=anatomy.poseMesh(m,s,theta);
+    for(let j=0;j<q.length-3;j+=63){
+     assert.ok(Math.abs(dist(m.p.slice(j,j+3),m.p.slice(-3))-dist(q.slice(j,j+3),q.slice(-3)))<.001,s.name);
+    }
+   }
+  }
+  const f=anatomy.frame(170,185);
+  f.render(s,{angle:s.arc,quality:0});
+  assert.ok(f.ids.filter(k=>s.ids.includes(k)).length>100,s.name);
+  for(const k of s.ids){
+   const m=anatomy.load(k);
+   assert.ok(m.w.some(w=>w===0)&&m.w.some(w=>w>.75));
+   assert.ok(m.w.every(w=>Number.isFinite(w)&&w>=0&&w<=1));
+  }
+  f.render(s,{mode:'bones',quality:0});
+  assert.ok(f.ids.every(k=>!k||anatomy.bone(k)));
+  if(s.path!=null)assert.ok(paths[s.path]);
+ }
+});
+test('Right-sided rotation and abduction point in the intended anatomical directions',()=>{
+ const [ext,int,abd,flex,,hip]=anatomy.studies;
+ function move(s,d){return anatomy.spin(s,s.arc,...s.pivot.map((v,i)=>v+d[i]),1).map((v,i)=>v-s.pivot[i]);}
+ assert.ok(move(ext,[0,-1,0])[0]<0&&move(int,[0,-1,0])[0]>0);
+ for(const s of [abd,hip])assert.ok(move(s,[0,0,-1])[0]<0);
+ assert.ok(move(flex,[0,0,-1])[1]<0);
 });

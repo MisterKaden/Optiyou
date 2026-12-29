@@ -365,3 +365,66 @@ dialog progress{width:100%}
 .coach{border-bottom:1px solid var(--line);font-size:14px}
 .coach summary{color:#2259a8;font-weight:600}
 @media(max-width:375px){.bodyAreas{grid-template-columns:repeat(3,1fr)}}
+
+.oa{color-scheme:dark;color:#f6f7fb;background:#101318;font:16px/1.45 -apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif;box-sizing:border-box}
+.oa *{box-sizing:border-box}
+dialog.oa{width:min(1080px,97vw);max-width:100%;padding:0;max-height:95dvh;border:0;border-radius:22px;background:#101318}
+.oa-main{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr);align-items:center}
+.oa-head{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1;height:60px;font-size:12px;font-weight:650;letter-spacing:.19em;padding:0 22px 0 30px;border-bottom:1px solid #ffffff14}
+.oa-head em{color:#ff7356;font-style:normal;margin:0 6px}
+.oa button,.oa select,.oa input{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:none;cursor:pointer;border-radius:11px;padding:9px 12px;line-height:1.2;font-family:inherit;font-size:14px;font-weight:550;color:inherit;background:transparent;margin:0}
+.oa button:hover,.oa select:hover{background:#ffffff10}
+.oa button:focus-visible,.oa select:focus-visible,.oa canvas:focus-visible{outline:2px solid #ff7356;outline-offset:-3px}
+.oa svg{width:19px;height:19px;flex:none}
+.oa-panel{align-self:start;min-width:0;background:#0d1014;border-right:1px solid #ffffff12}
+.oa-space{position:relative;isolation:isolate;height:clamp(345px,54dvh,585px);overflow:hidden}
+#oa-screen{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#oa-screen:active{cursor:grabbing}
+.oa-tools,.oa-controls{display:flex;align-items:center;justify-content:space-between;padding:9px 17px;gap:6px}
+.oa select{max-width:calc(100% - 100px);min-width:0;text-align:center;text-align-last:center;border:none;background:#1d222a;flex:1;font-weight:600;letter-spacing:-.025em;font-size:17px;padding-inline:6px}
+.oa option,.oa optgroup{color:white;background:#171c22}
+#oa-side,#oa-picked{position:absolute;pointer-events:none;border-radius:6px;background:#101419bf;color:#edf1f8;font-size:12px;padding:5px 10px;left:16px;line-height:1.4}
+#oa-side{top:10px;text-transform:uppercase;font-size:10px;letter-spacing:.13em}
+#oa-picked{bottom:8px;max-width:75%}
+.oa-zoom{position:absolute;right:12px;bottom:10px;border:1px solid #ffffff19;border-radius:12px;background:#0e1217cd;display:flex;flex-direction:column}
+.oa-controls{flex-direction:column;align-items:stretch;padding-block:7px 17px}
+#oa-time:not([hidden]),#oa-layers{display:flex;gap:6px;align-items:center}
+#oa-range{accent-color:#ff694b;flex:1;min-width:0;padding:0}
+#oa-layers{background:#22272e;border-radius:12px;padding:3px;gap:1px}
+#oa-layers button{flex:1;min-height:37px;color:#c4cad4;font-size:14px;letter-spacing:-.02em;padding:7px}
+#oa-layers [aria-pressed=true]{background:#eef0f2;color:#131820;border-radius:9px}
+.oa-content{padding:28px clamp(23px,3vw,44px);min-width:0}
+.oa-content small{font-size:11px;letter-spacing:.16em;color:#ff8269;font-weight:600;text-transform:uppercase}
+.oa-content h2{font-size:clamp(30px,3.2vw,43px);letter-spacing:-.048em;line-height:1.03;font-weight:620;margin:13px 0 20px;color:inherit}
+.oa-content p{font-size:16px;line-height:1.5;color:#d1d6df;margin:16px 0}
+#oa-note{color:#a7afb9;font-size:14px}
+#oa-targets,#oa-links{display:flex;flex-wrap:wrap;gap:6px}
+#oa-targets button,#oa-links button{min-height:40px;font-size:13px;background:#21262e;color:#e8ecf2;border-radius:10px}
+#oa-targets button:before{content:"";width:7px;height:7px;display:block;border-radius:50%;background:#707887;flex:none}
+#oa-targets [aria-pressed=true]:before{background:#ff6042}
+#oa-targets [aria-pressed=true]{background:#342322;color:#ffbaa9}
+#oa-links{border-top:1px solid #ffffff1a;margin:24px 0 12px;padding-top:20px}
+#oa-links button:first-child{background:#f3f5f8;color:#10151b}
+.oa details summary{cursor:pointer;color:#aab4bf;font-size:13px;padding:10px 0}
+.oa details p{font-size:13px;color:#bcc2cc}
+.oa-link{width:100%;background:#101318;color:#f6f7fb;display:flex;align-items:center;justify-content:flex-start;gap:17px;text-align:left;border-radius:15px;padding:0 16px 0 0;overflow:hidden;margin:0 0 15px}
+.oa-link canvas{width:105px;height:91px;display:block}
+.oa-link span{flex:1;font-size:19px;letter-spacing:-.03em}
+.oa-link small{display:block;color:#c8cbd2;letter-spacing:0;font-size:13px;font-weight:400;margin-top:3px}
+.oa-mini{display:flex;align-items:center;gap:9px;border:1px solid #d7dce2;border-radius:9px;justify-content:center;font-size:15px}
+.oa-mini svg{width:20px}
+@media(max-width:740px){
+ dialog.oa{margin:auto auto 0;width:100%;max-height:98dvh;border-radius:17px 17px 0 0}
+ .oa-main{grid-template-columns:minmax(0,1fr)}
+ .oa-head{height:47px;padding:0 9px 0 19px;font-size:11px}
+ .oa-tools{padding:6px}
+ .oa select{font-size:16px}
+ .oa-space{height:clamp(250px,39dvh,480px)}
+ .oa-content{padding:17px 21px max(18px,env(safe-area-inset-bottom))}
+ .oa-content h2{font-size:28px;margin:7px 0 14px}
+ .oa-content p{font-size:15px;margin:11px 0}
+ .oa-controls{padding:3px 14px 13px;gap:3px}
+ #oa-layers button{font-size:13px;padding:5px}
+ #oa-links{margin-top:16px;padding-top:15px}
+ .oa-link{gap:11px}.oa-link span{font-size:17px}.oa-link canvas{width:85px;height:86px}
+}

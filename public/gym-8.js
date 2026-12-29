@@ -227,7 +227,7 @@ function progress(){
 
 function render(previous){
  save();header();app.innerHTML=(volatile?'<p>Storage unavailable. Changes may be lost when you close the app.</p>':'')+[workout,routines,muscleGuide,progress][tab]();
- positionMap(previous);
+ positionMap(previous);atlasCard();
  if($('findMuscle'))$('findMuscle').oninput=e=>{$('library').innerHTML=muscleResults(e.target.value);};
  if($('chart'))$('chart').onchange=e=>{chartKey=e.target.value;render();};
  timer();
@@ -248,6 +248,8 @@ function handle(act){
   return;
  }
  case 'principles':principles();return;
+ case 'anatomy':showAtlas(i,null);return;
+ case 'bodyMap':showAtlas(0,i);return;
  case 'muscle':libraryDetail(i);return;
  case 'collection':queryText='';filterKey='all';collectionView(i);return;
  case 'returnCollection':collectionView(i);return;
@@ -333,5 +335,33 @@ if(s.started) {
  const first=s.items.findIndex((item,k)=>count(k)<item.sets);
  focusItem(first<0?0:first);
 } else { focusItem(0); }
+let atlasCleanup;
+function atlasBanner(){
+ return btn('<canvas width="250" height="220" aria-hidden="true" id="atlasBanner"></canvas><span>Anatomy in motion<small>Explore in 3D · 6 movements</small></span>'+icon('right'),'anatomy:0','oa-link');
+}
+function atlasCard(){
+ const canvas=$('atlasBanner');
+ if(!canvas||!globalThis.optiMeshes)return;
+ const a=optiyouAtlas.engine??=makeAtlas(globalThis.optiMeshes);
+ const frame=a.frame(canvas.width,canvas.height);
+ frame.render(a.studies[0],{zoom:1.22});
+ canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(frame.rgba.buffer),canvas.width,canvas.height),0,0);
+}
+function endAtlas(){
+ if(atlasCleanup){atlasCleanup();atlasCleanup=null;}
+ sheet.classList.remove('oa');
+ sheet.setAttribute('aria-labelledby','title');
+ sheet.removeAttribute('aria-label');
+}
+function showAtlas(initial,group){
+ endAtlas();
+ sheet.classList.add('oa');sheet.removeAttribute('aria-labelledby');sheet.setAttribute('aria-label','Anatomy in motion');
+ sheet.innerHTML='<div id="oa-root"></div>';
+ if(!sheet.open)sheet.showModal();sheet.scrollTop=0;
+ atlasCleanup=optiyouAtlas($('oa-root'),{initial,group,close:()=>sheet.close(),go:action=>{endAtlas();handle(action)}});
+ $('oa-close').focus({preventScroll:true});
+}
+sheet.addEventListener('close',endAtlas);
+
 setInterval(timer,1000);
 render();

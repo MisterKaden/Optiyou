@@ -381,7 +381,8 @@ function principles(){
  ${btn('Explore plans','tab:1','primary')}`);
 }
 function muscleGuide(){
- return `<div class="summary"><div><h1>Muscle guide</h1><p class="details">Choose a muscle to open its A/B program and form guide.</p></div></div>
+ return `<div class="summary"><div><h1>Muscle guide</h1><p class="details">Explore anatomy and find a training program.</p></div></div>
+ ${atlasBanner()}
  <div class="guideTools">${goalSelector()}<input id="findMuscle" type="search" aria-label="Find a muscle or exercise" placeholder="Find a muscle or exercise"></div>
  ${btn(icon('book')+'Strength or size?'+icon('right'),'principles','goalHelp')}
  <div id="library">${muscleResults('')}</div>`;
@@ -397,6 +398,7 @@ function libraryDetail(i){
  dialog(m.name,`<div><h3>How it works</h3><p>${m.why}</p></div>
  ${goalSelector(i)}<div class="soft"><h3>${goalName(s.goal)}</h3><p>${m[s.goal]}</p></div>
  ${btn('Open '+m.name.toLowerCase()+' program '+icon('right'),'track:'+i,'primary')}
+ ${btn('View muscle in 3D','bodyMap:'+i,'oa-mini')}
  <div><h3>Try at Cloverdale</h3><small>Check equipment and attachments on site.</small>${rows}</div>
  ${focusedLinks(m)}
  ${btn('All muscle guides','tab:2','outline')}`);
@@ -553,7 +555,7 @@ function completeRecovery(state,id,when=Date.now()){
 if(typeof icons!=='undefined')icons.recovery='M3 12h4l3-8 4 16 3-8h4';
 let filterKey='all',queryText='';
 function focusedCards(){
- return `<section class="discover"><h2>Targeted workouts</h2>
+ return `<section class="discover">${atlasBanner()}<h2>Targeted workouts</h2>
  ${btn(icon('book')+'<span class="grow"><strong>Muscle programs</strong><small>'+tracks.length+' areas · Two workouts per focus</small></span>'+icon('right'),'tab:2','action recoveryCard programsCard')}
  <div class="focusCards">${collections.map((p,i)=>btn(thumb(p.art)+`<span class="grow"><strong>${p.name}</strong><small>${p.sessions.length} workouts</small></span>`+icon('right'),'collection:'+i,'action')).join('')}</div>
  ${btn(icon('recovery')+'<span class="grow"><strong>Recovery</strong><small>14 rehab paths · 3 rest day options</small></span>'+icon('right'),'recovery:0','action recoveryCard')}
@@ -645,6 +647,7 @@ function paused(state,pi){
 function pathView(pi){
  const p=paths[pi],rest=p.region==='Rest days';
  dialog(p.name,`<div><small>${p.region} · ${p.focus}</small><p>${p.why}</p></div>
+ ${[0,1,3,4].includes(pi)?btn('Explore joint motion in 3D','anatomy:'+({0:0,1:1,3:2,4:5})[pi],'oa-mini'):''}
  ${practicePanel(pi)}
  ${paused(s,pi)?'':`<div><h3>${rest?'Choose one':'Choose your cleared stage'}</h3>
  <p>${rest?'These are independent choices.':'Try one stage per visit. Follow your clinician’s dose and frequency. Repeat until the form check is easy, symptoms stay settled through the next morning and the next stage is cleared.'}</p>
