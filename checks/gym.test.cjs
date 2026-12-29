@@ -96,3 +96,25 @@ test('Import rejects malformed geometry and strips local station checks',()=>{
  assert.equal(imported.pins[0].station,'');
  run.path.push([1,'<script>']);assert.throws(()=>scan.validate({format:'optiyou-walk-1',run}));
 });
+test('Every map spot, model and rendered image has a corresponding resource',()=>{
+ const css=read('public/gym-2.css');
+ for(const id of Object.keys(stations))assert.ok(css.includes('.model-'+id+'{background-position:'));
+ fresh().slots.forEach((_,i)=>assert.ok(css.includes('.pos'+i+'{left:')));
+ const files=[...css.matchAll(/url\((gym-[^)]+\.webp)\)/g)].map(m=>m[1]);
+ assert.equal(new Set(files).size,4);
+ for(const file of files){
+  const data=fs.readFileSync(path.join(__dirname,'..','public',file));
+  assert.equal(data.toString('ascii',8,12),'WEBP');
+  assert.ok(read('ios/Optiyou.xcodeproj/project.pbxproj').includes(file+' in Resources'));
+  assert.ok(read('ios/project.yml').includes('../public/'+file));
+ }
+});
+test('App icon has an opaque 1024px RGB master and a compiled asset catalog',()=>{
+ const root='ios/Optiyou/Assets.xcassets/AppIcon.appiconset/';
+ const [{filename}]=JSON.parse(read(root+'Contents.json')).images;
+ const png=fs.readFileSync(path.join(__dirname,'..',root,filename));
+ assert.equal(png.readUInt32BE(16),1024);assert.equal(png.readUInt32BE(20),1024);
+ assert.equal(png[25],2);
+ assert.ok(read('ios/Optiyou.xcodeproj/project.pbxproj').includes('Assets.xcassets in Resources'));
+ assert.ok(read('ios/project.yml').includes('APPICON_NAME: AppIcon'));
+});
