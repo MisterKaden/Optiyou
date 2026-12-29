@@ -5,13 +5,13 @@ const vm = require('node:vm');
 const path = require('node:path');
 const read = f => fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const ctx = {module:{exports:{}},structuredClone};
-vm.runInNewContext(read('public/gym-data-3.js'),ctx);
-const {fresh,stations,exercises,restoreTraining,alternatives,swap,move,record,finish}=ctx.module.exports;
-test('Existing members keep plans, personal records and maps while old pilot reports are discarded',()=>{
- const s=fresh();s.started=10;s.notes.R1='Seat 2';s.coordinates={R1:[25,38]};
+vm.runInNewContext(read('public/gym-data-4.js'),ctx);
+const {fresh,stations,exercises,restoreTraining,alternatives,swap,record,finish}=ctx.module.exports;
+test('Existing members keep plans, personal records and notes while old pilot reports are discarded',()=>{
+ const s=fresh();s.started=10;s.notes.R1='Seat 2';
  assert.ok(record(s,0,100,8,'lb'));finish(s);
  s.started=20;assert.ok(record(s,0,105,8,'lb'));
- const restored=restoreTraining({...s,demo:true,reports:{R1:{state:'busy',time:Date.now()}}});
+ const restored=restoreTraining({...s,coordinates:{R1:[25,38]},slots:s.slots.slice().reverse(),demo:true,reports:{R1:{state:'busy',time:Date.now()}}});
  assert.deepEqual(JSON.parse(JSON.stringify(restored)),JSON.parse(JSON.stringify(s)));
  assert.equal('reports' in restored,false);assert.equal('demo' in restored,false);
  assert.equal('status' in ctx.module.exports,false);
@@ -28,7 +28,7 @@ test('Swaps use exercise compatibility and layout only. No report can block a se
  assert.ok(record(s,0,110,8,'lb'));assert.equal(swap(s,0,'D1','dbs'),false);
 });
 test('Planner has no machine reporting controls, state polling or simulated labels',()=>{
- for(const file of ['public/index.html','public/gym-3.js','public/gym-3.css','public/gym-data-3.js']){
+ for(const file of ['public/index.html','public/gym-4.js','public/gym-4.css','public/gym-data-4.js']){
   assert.doesNotMatch(read(file),/\b(?:busy|out of service|in use|check on arrival|availability|available|demo|blocked)\b|\.reports\b|status\(s,/i);
  }
 });
@@ -42,11 +42,6 @@ test('Switch after a set retains station, exercise, units and original routine',
  assert.equal(s.history[0].logs[0].id,'R2');assert.equal(s.history[0].logs[1].ex,'dbs');
  assert.equal(s.history[0].logs[1].unit,'kg');assert.equal(s.items[0].id,'R1');
  assert.equal(s.rest,0);assert.equal(s.logs.length,0);
-});
-test('Pins can change levels without losing a station',()=>{
- const s=fresh();move(s,'R1',23);move(s,'R2',23);
- assert.equal(s.slots[23],'R2');assert.equal(s.slots[1],'R1');
- assert.equal(new Set(s.slots.filter(Boolean)).size,20);
 });
 test('Invalid values and extra sets are rejected',()=>{
  const s=fresh();s.started=1;
@@ -63,49 +58,8 @@ test('All movements have form guidance, and both build descriptions bundle the s
   assert.ok(read('ios/project.yml').includes('../public/'+file));
  }
 });
-const survey={module:{exports:{}},crypto:require('node:crypto')};
-vm.runInNewContext(read('public/gym-scan-3.js'),survey);
-const scan=survey.module.exports;
-const example=(observations)=>scan.build({id:'sample',zone:'Test',level:1,path:[[0,0],[4,3]],planes:[[[0,0],[0,2]]],observations});
-const at=(x,seconds,lines=['Octane','PRO4700'])=>({seconds,point:x===null?null:[x,1],lines,manual:false});
-test('City schedule quantities transcribe to 114 across 38 categories',()=>{
- assert.equal(scan.inventory.length,38);
- assert.equal(scan.inventory.reduce((n,entry)=>n+entry[1],0),114);
-});
-test('Model field and historical vocabulary require visible evidence',()=>{
- assert.equal(scan.identify(['Life Fitness','Chest Press']).model,'');
- assert.equal(scan.identify(['Life Fitness','MODEL NO. LF-12345']).model,'LF-12345');
- assert.equal(scan.identify(['Octane','PRO4700']).model,'PRO4700');
- assert.equal(scan.identify(['M3']).model,'');
- assert.equal(scan.identify(['Keiser','M3']).type,'Indoor cycle');
- assert.equal(scan.identify(['Cybex','Keiser','M3']).model,'');
- assert.equal(scan.identify(['SERIAL NO. 123456']).model,'');
- assert.equal(scan.identify(['Life Fitness','95R','95C']).model,'');
-});
-test('Merge adjacent sightings only. Never invent a coordinate or retain raw OCR.',()=>{
- const result=example([at(1,0),at(1.2,1),at(2.4,2),at(null,3),at(null,4),at(null,9),at(0,10,['OPEN 24 HOURS'])]);
- assert.equal(result.pins.length,4);
- assert.equal(result.pins[0].sightings,2);
- assert.equal(result.pins[2].point,null);
- assert.equal(JSON.stringify(result).includes('lines'),false);
- assert.ok(result.pins.every(p=>p.verified===false));
-});
-test('Same position with different brands and manually marked machines stays separate',()=>{
- const manual={...at(2,2,[]),manual:true};
- const r=example([at(2,0,['Keiser']),at(2,1,['Cybex']),manual]);
- assert.equal(r.pins.length,3);
- const g=scan.geometry(r);const [x,y]=g.project([2,1]);
- assert.ok(x>=24&&x<=336&&y>=24&&y<=246);
-});
-test('Import rejects malformed geometry and strips local station checks',()=>{
- const run=example([at(1,0)]);run.pins[0].verified=true;run.pins[0].station='R1';
- const imported=scan.validate({format:'optiyou-walk-1',run});
- assert.equal(imported.pins[0].verified,false);
- assert.equal(imported.pins[0].station,'');
- run.path.push([1,'<script>']);assert.throws(()=>scan.validate({format:'optiyou-walk-1',run}));
-});
 test('Every map spot, model and rendered image has a corresponding resource',()=>{
- const css=read('public/gym-3.css');
+ const css=read('public/gym-4.css');
  for(const id of Object.keys(stations))assert.ok(css.includes('.model-'+id+'{background-position:'));
  fresh().slots.forEach((_,i)=>assert.ok(css.includes('.pos'+i+'{left:')));
  const files=[...css.matchAll(/url\((gym-[^)]+\.webp)\)/g)].map(m=>m[1]);
@@ -127,19 +81,66 @@ test('App icon has an opaque 1024px RGB master and a compiled asset catalog',()=
  assert.ok(read('ios/project.yml').includes('APPICON_NAME: AppIcon'));
 });
 
-test('Sketch coordinates stay fixed as entries are added, saved and re-imported',()=>{
- const run=scan.sketch('  Racks  ',1);
- assert.equal(run.zone,'Racks');assert.equal(run.path.length+run.planes.length,0);
- const point=[29,75];
- assert.deepEqual(scan.geometry(run).project(point),point);
- run.pins.push({type:'Bench',make:'',model:'',basis:'Manual',point,sightings:0,seconds:0,station:'D2',verified:true});
- const restored=scan.validate(JSON.parse(JSON.stringify({format:'optiyou-walk-1',run})));
- assert.equal(restored.sketch,true);assert.deepEqual(scan.geometry(restored).project(restored.pins[0].point),point);
- assert.equal(restored.pins[0].station,'');assert.equal(restored.pins[0].verified,false);
- run.pins[0].point=[420,1];assert.throws(()=>scan.validate({format:'optiyou-walk-1',run}));
- assert.throws(()=>scan.sketch('  ',1));assert.throws(()=>scan.sketch('zone',3));
+vm.runInNewContext(read('public/gym-guide-4.js'),ctx);
+const {sources,programs,muscles,saveSession,saveProgram,sourceNotes,side,hand,unloaded}=vm.runInNewContext(
+ '({sources,programs,muscles,saveSession,saveProgram,sourceNotes,side,hand,unloaded})',ctx);
+test('Member surfaces contain no camera permission, capture route, mapping editor or field collection',()=>{
+ for(const f of ['ios/Optiyou/Info.plist','ios/project.yml','ios/Optiyou/Gym/GymHome.swift','ios/Optiyou.xcodeproj/project.pbxproj','public/index.html','public/gym-4.js','public/gym-data-4.js','public/gym-guide-4.js','public/gym-4.css','public/gym-art-4.js']){
+  assert.doesNotMatch(read(f),/NSCamera|WalkCapture|walk:|Survey|ScannerView|ARSession|placeStation|walkExport|gym-scan|\.walks\.|camera|walkMap|coordinates|type="file"/i,f);
+ }
 });
-test('The native scanner starts with video off and requires permission and an empty zone',()=>{
- assert.match(read('ios/Optiyou/Gym/WalkCapture.swift'),/var clipEnabled = false/);
- assert.match(read('ios/Optiyou/Gym/WalkSurveyView.swift'),/I have permission and the zone is empty/);
+test('Each training area has source references and only offers loggable exercises',()=>{
+ const linked=new Set();
+ assert.equal(muscles.length,24);
+ assert.equal(new Set(muscles.map(m=>m.name)).size,muscles.length);
+ for(const m of muscles){
+  assert.ok(m.why&&m.routine&&m.kind&&m.pick&&m.refs.length>=1&&m.moves.length);
+  for(const k of m.refs)assert.match(sources[k][1],/^[A-Za-z0-9_-]{11}$/);
+  for(const ex of m.moves){
+   linked.add(ex);assert.ok(Object.values(stations).some(v=>v[2].includes(ex)),ex);
+  }
+ }
+ assert.deepEqual([...linked].sort(),Object.keys(exercises).sort());
+ const ids=new Set(Object.values(sources).map(v=>v[1]));
+ assert.equal(ids.size,32);
+ for(const [, , , , ,url] of Object.values(exercises))if(url.includes('youtube'))assert.ok(ids.has(new URL(url).searchParams.get('v')));
+});
+test('Each editable workout can run to completion and retain each logged movement',()=>{
+ const sessions=programs.flatMap(p=>p.sessions); assert.equal(sessions.length,8);
+ for(const session of sessions){
+  assert.ok(sourceNotes[session.name]&&sources[session.ref]);
+  const s=fresh();assert.ok(saveSession(s,session));s.started=20;
+  assert.equal(saveSession(s,sessions[1]),false);
+  let expected=0;
+  s.items.forEach(({id,ex,reps,sets},i)=>{
+   assert.ok(stations[id][2].includes(ex),id+' '+ex);
+   assert.ok(sets>0&&sets<=20);
+   for(let j=0;j<sets;j++){assert.ok(record(s,i,unloaded.has(ex)?0:20,reps,'kg'));expected++;}
+  });
+  finish(s);
+  assert.equal(s.history[0].name,session.name);assert.equal(s.history[0].logs.length,expected);
+  assert.ok(saveSession(s,session));assert.equal(s.plans.length,4);
+  s.items[0].sets=19;assert.notEqual(session.items[0].sets,19);
+ }
+});
+test('Save all is repeatable and leaves an active workout untouched',()=>{
+ const s=fresh();s.started=10;record(s,0,20,8,'lb');
+ const capture=()=>JSON.stringify([s.items,s.logs,s.plans[s.selected],s.started]);
+ const before=capture();
+ for(const p of programs){
+  assert.equal(saveProgram(s,p),p.sessions.length);
+  assert.equal(saveProgram(s,p),0);
+  assert.equal(capture(),before);
+ }
+ assert.equal(s.plans.length,11);
+});
+test('Side, load and bodyweight conventions agree with the native bridge',()=>{
+ assert.ok(side.has('lunge')&&hand.has('lunge'));
+ assert.ok(side.has('pallof')&&!hand.has('pallof'));
+ assert.ok(unloaded.has('bridge'));
+ for(const key of ['perHand','perSide','unloaded']){
+  assert.ok(read('ios/Optiyou/Gym/GymHome.swift').includes('let '+key+': Bool'));
+  assert.ok(read('public/gym-4.js').includes(key+':'));
+  assert.ok(read('ios/Optiyou/Gym/GymSetSheet.swift').includes('entry.'+key));
+ }
 });

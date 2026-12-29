@@ -1,6 +1,5 @@
 import SwiftUI
 import WebKit
-import UniformTypeIdentifiers
 
 struct GymSetRequest: Decodable, Identifiable {
     let id: String
@@ -13,21 +12,8 @@ struct GymSetRequest: Decodable, Identifiable {
     let unit: String
     let previous: String
     let perHand: Bool
-}
-
-struct FloorSurveyDocument: FileDocument {
-    static var readableContentTypes: [UTType] { [.commaSeparatedText, .json] }
-    let data: Data
-    init(text: String) { data = Data(text.utf8) }
-    init(configuration: ReadConfiguration) throws {
-        guard let bytes = configuration.file.regularFileContents else {
-            throw CocoaError(.fileReadCorruptFile)
-        }
-        data = bytes
-    }
-    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        FileWrapper(regularFileWithContents: data)
-    }
+    let perSide: Bool
+    let unloaded: Bool
 }
 
 struct GymHome: View {
@@ -41,15 +27,6 @@ struct GymHome: View {
                     bridge.record(entry, load: load, reps: reps, unit: unit)
                 }
             }
-            .fullScreenCover(isPresented: $state.scanning) {
-                WalkSurveyView { json, completion in
-                    bridge.receiveSurvey(json, completion: completion)
-                }
-            }
-            .fileExporter(isPresented: $state.exporting, document: bridge.survey,
-                          contentType: bridge.exportType, defaultFilename: bridge.exportType == .json ? "Optiyou-walk" : "Cloverdale-survey") { result in
-                if case .failure(let error) = result { bridge.errorText = error.localizedDescription }
-            }
             .alert("Optiyou", isPresented: Binding(
                 get: { bridge.errorText != nil },
                 set: { if !$0 { bridge.errorText = nil } }
@@ -62,19 +39,6 @@ struct GymHome: View {
 @MainActor @Observable
 final class GymBridge {
     var entry: GymSetRequest?
-    var survey: FloorSurveyDocument?
-    var exportType = UTType.commaSeparatedText
-    var exporting = false
-    var scanning = false
-    func receiveSurvey(_ json: String, completion: @escaping @MainActor (Bool) -> Void) {
-        guard let web else { completion(false); return }
-        web.callAsyncJavaScript("return receiveWalk(JSON.parse(source))", arguments: ["source": json],
-            in: nil, in: .page) { result in
-                if case .success(let saved) = result { completion(saved as? Bool == true) }
-                else { completion(false) }
-            }
-    }
-
     var errorText: String?
     @ObservationIgnored weak var web: WKWebView?
 
@@ -135,25 +99,11 @@ private struct GymPlanner: UIViewRepresentable {
                   let payload = message.body as? [String: Any],
                   let kind = payload["kind"] as? String else { return }
             switch kind {
-            case "walk":
-                bridge.scanning = true
             case "log":
                 do {
                     let data = try JSONSerialization.data(withJSONObject: payload)
                     bridge.entry = try JSONDecoder().decode(GymSetRequest.self, from: data)
                 } catch { bridge.errorText = "Unable to read this set." }
-            case "walkExport":
-                if let json = payload["json"] as? String {
-                    bridge.exportType = .json
-                    bridge.survey = FloorSurveyDocument(text: json)
-                    bridge.exporting = true
-                }
-            case "survey":
-                bridge.exportType = .commaSeparatedText
-                if let csv = payload["csv"] as? String {
-                    bridge.survey = FloorSurveyDocument(text: csv)
-                    bridge.exporting = true
-                }
             default: break
             }
         }
@@ -162,7 +112,7 @@ private struct GymPlanner: UIViewRepresentable {
             guard let url = action.request.url else { return .cancel }
             if url.isFileURL && url.lastPathComponent == "index.html" { return .allow }
             if url.absoluteString == "about:blank" { return .allow }
-            let hosts = ["www.surrey.ca", "www.acefitness.org", "www.mayoclinic.org"]
+            let hosts = ["www.youtube.com", "acsm.org", "www.surrey.ca", "www.acefitness.org", "www.mayoclinic.org"]
             if action.navigationType == .linkActivated, url.scheme == "https", hosts.contains(url.host ?? "") {
                 await UIApplication.shared.open(url)
             }

@@ -12,6 +12,7 @@ struct GymSetSheet: View {
     init(entry: GymSetRequest, save: @escaping (Double, Int, String) -> Void) {
         self.entry = entry
         self.save = save
+        _weight = State(initialValue: entry.unloaded ? "0" : "")
         _reps = State(initialValue: entry.target)
         _unit = State(initialValue: entry.unit)
     }
@@ -35,11 +36,11 @@ struct GymSetSheet: View {
                         Text("lb").tag("lb")
                         Text("kg").tag("kg")
                     }.pickerStyle(.segmented)
-                    TextField(entry.perHand ? "Weight per hand" : "Total weight", text: $weight)
+                    TextField(entry.unloaded ? "Added weight" : entry.perHand ? "Weight per hand" : "Total weight", text: $weight)
                         .keyboardType(.decimalPad).focused($editing)
                         .font(.title2.monospacedDigit())
                     Stepper(value: $reps, in: 1...999) {
-                        Text(entry.ex == "dbr" ? "\(reps) reps per side" : "\(reps) reps")
+                        Text(entry.perSide ? "\(reps) reps per side" : "\(reps) reps")
                     }
                 } footer: {
                     Text("Check the load on this station before logging.")
@@ -62,5 +63,5 @@ struct GymSetSheet: View {
 
 #Preview {
     GymSetSheet(entry: .init(id: "D1", ex: "dbs", name: "Dumbbell squat", index: 0, sets: 3,
-                            number: 1, target: 8, unit: "lb", previous: "25 lb × 8", perHand: true)) { _, _, _ in }
+                            number: 1, target: 8, unit: "lb", previous: "25 lb × 8", perHand: true, perSide: false, unloaded: false)) { _, _, _ in }
 }

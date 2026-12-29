@@ -12,7 +12,6 @@ These are documented features. Vendor descriptions establish precedent, but they
 | Plan against actual inventory | [Fitbod](https://help.fitbod.me/hc/en-us/articles/360006335593-Editing-Workouts-in-Fitbod) filters replacements by equipment and supports changes mid-workout. | The planner limits choices to supported station and movement pairs. Verify the sample inventory before relying on it. |
 | Preserve the saved program | [SmartGym](https://smartgymapp.com/releases/smartgym-7-4.html) offers offline alternatives for one session. A [Hevy user report](https://www.reddit.com/r/Hevy/comments/1vsgdbq/) describes losing programming details when replacing an exercise. | Preserve the target, completed sets and saved plan. Let users defer a movement if the fallback is unsuitable. |
 | Put last time beside the set | [Hevy](https://www.hevyapp.com/features/track-exercises/) shows prior sets and [supports progress charts](https://www.hevyapp.com/features/exercise-performance/). [Strongkind Gym](https://apps.apple.com/au/app/strongkind-gym-machine-log/id6828467706) saves machine settings. | Match history on station and movement. Keep setup notes and personal records per station. |
-| Keep survey data separate | The site inventory describes equipment. A member’s personal log describes their own workout. | Never infer machine use from logs, camera input, sketches or swap requests. |
 | Make equipment easy to identify | [Life Fitness Connect](https://support.lifefitness.com/hc/en-us/articles/25251119102487-Life-Fitness-Connect-App-New-Start-a-Workout-Fast) supports equipment QR codes and tap-to-start hardware. | Test printed short codes and QR links with facility permission after IDs are verified. They are not installed at this pilot. |
 
 ## What Surrey confirms
@@ -23,15 +22,22 @@ The City describes an 8,000 sq ft weight room on two levels, 72 cardio pieces, 2
 
 The [fitness room photo](https://www.surrey.ca/sites/default/files/styles/16x9_1920w/public/2020-10/cloverdalereccentrefitnessroom.jpg?h=82f92a78&itok=SE7CLqs4) shows tall windows, an open aisle, a balcony and cable equipment. The [weight room photo](https://www.surrey.ca/sites/default/files/styles/16x9_1920w/public/2020-10/cloverdalereccentreweightroom.jpg?h=82f92a78&itok=IjKAv_Jh) shows SYNRGY 360. Photos give visual context only. No current machine coordinates, official station IDs, accessibility routes or live occupancy were established.
 
-The map has 20 selectable stations across two illustrative cutaways. Numbered pins identify exercises in the current plan. Some represent equipment groups. Neither pin count nor illustrative background furnishings should be interpreted as an equipment count. All positions, doors, floor assignments and identifiers are provisional. The 2025 maintenance schedule lists benches, cable equipment, rows, chest presses, pulldowns and leg presses. Their current locations and configurations require confirmation. See the [walkthrough guide](walkthrough.md). Guides and starting targets are illustrative. Follow each external ACE or Mayo Clinic reference from the station sheet and validate it against the actual machine placard and staff instructions.
+The map has 20 selectable stations across two illustrative cutaways. Numbered pins identify exercises in the current plan. Some represent equipment groups. Neither pin count nor illustrative background furnishings should be interpreted as an equipment count. All positions, doors, floor assignments and identifiers are provisional. The 2025 maintenance schedule lists benches, cable equipment, rows, chest presses, pulldowns and leg presses. Their current locations and configurations require confirmation.
 
-## Walkthrough and acceptance checks
+### Historical records
 
-1. Start with **Surveys → New camera-free sketch**. Choose the level and name the zone after a fixed landmark. Keep member information out of every field.
-2. Walk each level from a fixed landmark. Record zones, access between floors, approach space and accessible alternatives. Match each physical machine to a unique stable ID. Split grouped pins when counting individual machines. Record brand, model, weight range, increment, units, attachments, seat settings, adjustments, equipment condition and verification date.
-3. Tap any machine. Use **Adjust on map** and tap or use the arrow keys to set its position. Save and reopen the planner. **Reset position** followed by **Save position** restores the current spot. The spot selector can also trade equipment between levels. Trading spots clears both custom positions. Export **Cloverdale Rec → Export layout and station notes (CSV)**. The file includes notes and adjusted coordinates in percent of the illustration, measured from the top left. Review before sharing. Extra units and precise coordinates currently require editing the catalog and schematic.
-4. Have staff check the inventory, route and exercise instructions. Have a new visitor find each target from the entrance without staff hints. Log wrong turns, missing accessories and stale pin positions. Keep the draft label until the route and stations pass.
-5. Try a swap before training and again after one logged set. Check Do later, the previous set at each station and the completed session in Progress.
+- [Main floor and upper floor, City tender attachment, PDF pages 90–92](https://www.surrey.ca/sites/default/files/media/tender_docs/ADD%202021-031%20-%20Addendum%20No.%202.pdf#page=90)
+- [2025 fitness maintenance schedule, Cloverdale, PDF page 32](https://www.surrey.ca/sites/default/files/media/tender_docs/RFQ-2025-038-Fitness-Equipment-Maintenance-and-Repairs.pdf#page=32)
+- [2020 maintenance list, Schedule A-9, pages 37–38](https://www.surrey.ca/sites/default/files/media/tender_docs/RFQ%202020-054%20-%20Fitness%20Equipment%20Maintenance.pdf#page=37)
+
+Treat these as historical building and inventory records. A maintenance contract does not establish the location of a specific machine. The owner supplies updated footage separately. Review labels and placement against that material before changing the static assets. Do not publish identifiable bystanders or use recordings to infer machine activity.
+
+## Member acceptance checks
+
+1. Find a movement in Guide and open its station. Check the guidance against the actual placard and staff instructions.
+2. Save a personal setup note, reload, then confirm it appears only on the same device.
+3. Save a rotation, choose a session, log a set and confirm another session cannot replace it during training.
+4. Verify the exercise, units and station in History after a swap. See the [training reference](training-guide.md) for the source and adaptation boundaries.
 
 ## Behaviour worth preserving
 
@@ -43,7 +49,7 @@ Keep exercise suggestions independent of machine occupancy. A future staff-revie
 
 ## Rendered equipment and brand assets
 
-The plates and views are original illustrations. One view shows machine anatomy in the guide and another shows its orientation on the map. Models represent categories. No manufacturer match, floor dimensions or counts can be inferred from these illustrations. Keep scan measurements separate. Positions are only editable on the current device. The editor does not check every clearance or prevent overlap.
+The plates and views are original illustrations. One view shows machine anatomy in the guide and another shows its orientation on the map. Models represent categories. No manufacturer match, floor dimensions or counts can be inferred from these illustrations. Update the shared static layout after the owner verifies placements.
 
 Regenerate with Blender 4.3 and ImageMagick from the repository root.
 

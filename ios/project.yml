@@ -15,7 +15,12 @@ targets:
     platform: iOS
     deploymentTarget: "17.0"
     sources:
-      - path: Optiyou
+      - path: Optiyou/OptiyouApp.swift
+      - path: Optiyou/Gym
+      - path: Optiyou/Assets.xcassets
+      - path: Optiyou/Models
+      - path: Optiyou/Data
+      - path: Optiyou/Scoring
       - path: ../public/gym-floor-2.webp
         buildPhase: resources
       - path: ../public/gym-balcony-2.webp
@@ -26,17 +31,17 @@ targets:
         buildPhase: resources
       - path: ../public/index.html
         buildPhase: resources
-      - path: ../public/gym-3.js
+      - path: ../public/gym-4.js
         buildPhase: resources
-      - path: ../public/gym-data-3.js
+      - path: ../public/gym-data-4.js
         buildPhase: resources
-      - path: ../public/gym-art-2.js
+      - path: ../public/gym-art-4.js
         buildPhase: resources
-      - path: ../public/gym-3.css
+      - path: ../public/gym-4.css
         buildPhase: resources
       - path: ../public/gym-2.svg
         buildPhase: resources
-      - path: ../public/gym-scan-3.js
+      - path: ../public/gym-guide-4.js
         buildPhase: resources
     info:
       path: Optiyou/Info.plist
@@ -44,7 +49,6 @@ targets:
         CFBundleDisplayName: Optiyou
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        NSCameraUsageDescription: "Optiyou uses the camera to map an empty gym area, read equipment labels and optionally record a silent walkthrough."
         UILaunchScreen:
           UIColorName: ""
         UISupportedInterfaceOrientations:

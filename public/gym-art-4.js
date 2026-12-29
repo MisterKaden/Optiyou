@@ -14,7 +14,7 @@ const icon=k=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="${k
 Object.assign(icons,{
  expand:'M14 4h6v6M20 4l-6 6M10 20H4v-6m0 6 6-6',
  minus:'M5 12h14',
- scan:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m0-3h18',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
 });
 const arc="M2 85 14 69C6 33 50 3 81 19L63 31C44 28 28 44 30 63Z";
 const mark='<svg aria-hidden="true" viewBox="0 9 100 82"><path d="'+arc+'"/><path transform="rotate(180 50 50)" d="'+arc+'"/></svg>';
