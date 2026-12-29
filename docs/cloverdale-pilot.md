@@ -37,7 +37,7 @@ Treat these as historical building and inventory records. A maintenance contract
 1. Find a movement in Guide and open its station. Check the guidance against the actual placard and staff instructions.
 2. Save a personal setup note, reload, then confirm it appears only on the same device.
 3. Save a rotation, choose a session, log a set and confirm another session cannot replace it during training.
-4. Verify the exercise, units and station in History after a swap. See the [training reference](training-guide.md) for the source and adaptation boundaries.
+4. Verify the exercise, units and station in History after a swap. See the [training reference](training-guide.md) for training goals and how exercise targets work.
 
 ## Behaviour worth preserving
 

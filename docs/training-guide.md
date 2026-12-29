@@ -1,473 +1,402 @@
-# Optiyou training reference
+# Optiyou training guide
 
-**Cloverdale pilot** · December 2026 · 24 training areas · 32 primary video references · 8 editable sessions
+Choose **Strength** to practise a lift with shorter sets or **Muscle growth** to focus on the intended muscles through controlled repetitions. Both goals use the same movement library. The choice changes the advice you see and the starting targets for new main lifts. Saved targets stay as you set them.
 
-These independent notes draw on the public descriptions and published workout breakdowns from Jeff Cavaliere’s ATHLEAN-X channel. A personal pick reflects the host’s preferences. A ranking compares options under his stated criteria. A routine choice shows how he programs a movement. Some of his choices differ between formats. Optiyou has no affiliation with ATHLEAN-X.
+## Planning a visit
 
-The exercise options, cues, station assignments and session targets are Optiyou adaptations. An alternative may cover only one part of the original movement. Confirm each machine, attachment and setting before relying on it. The station map is provisional.
+The Cloverdale map is illustrative. Confirm the station and attachments on site. Warm up before working sets. Use a comfortable range, leave a couple of clean reps in reserve and rest until you can repeat the movement smoothly. Stop for pain and ask staff for help with unfamiliar equipment.
 
-## Strength and muscle growth
+In **Guide**, find a muscle, pick a movement and check its setup. When adding a main lift, the suggested starting point is three sets of six for strength or three sets of ten for muscle growth. Smaller movements use their own targets. These are editable examples. A session can specify a different target for its particular goal.
 
-| Question | Strength | Muscle growth |
-| --- | --- | --- |
-| What to improve | Performance on a particular lift | Tension and effort in the intended muscle |
-| Typical range in Cavaliere’s comparison | 4–8 reps, with 1–3 reserved for peaking | 5–30 reps, with lighter sets closer to fatigue |
-| Weekly volume he discusses | 5–15 sets per movement | 10–20 sets per muscle group |
-| Recovery | Stop before technical breakdown. Practise fresh. | Allow at least 48 hours between demanding bouts for the same muscle. |
+## How to read your progress
 
-Primary sources · [Size vs strength](https://www.youtube.com/watch?v=BK2HdRp4Oo0) · [Rep selection](https://www.youtube.com/watch?v=0XQr6QFPJgk)
+Compare performance on the same exercise at the same station. After two visits meeting the current set and rep target with a consistent load and unit, Optiyou may suggest a small increase if both workouts felt controlled. You decide whether to change the weight. For bodyweight and band exercises, compare reps and control. A change of station or grip can change the difficulty.
 
-**How to apply this.** Start with less work than the upper end of those ranges. For healthy adults, [ACSM’s 2026 guidance](https://acsm.org/resistance-training-guidelines-update-2026/) prioritizes consistency and training major muscle groups at least twice a week. It highlights heavier loads for strength and roughly ten weekly sets per muscle for growth. Training to failure is optional. Presses and rows also involve the arms, so avoid treating every area below as a separate volume quota.
-
-Warm up, practise with a manageable load and leave a couple of clean reps in reserve. Rest long enough to repeat good technique. Increase the load in small steps when the target becomes consistently comfortable. Stop for pain and get qualified guidance for individual limitations. [Mayo Clinic strength training basics](https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/strength-training/art-20046670)
-
-## Choosing a rotation
-
-Select a session in **Plans** to preview its sources and targets. Save a single day or the rotation. Saved sessions can be edited. Swapping equipment during training preserves completed sets and the original template. Recheck the load after a swap. Logged loads are per hand where indicated, and each side gets the specified number of reps on unilateral movements.
+## Sessions
 
 ### Full body · Strength
 
-Alternate A and B on two nonconsecutive days, or train three days a week and reverse the order the next week. For example, A · B · A, then B · A · B. Cavaliere covers a lunge, squat, hinge, push, pull, carry and shoulder work. Both days start with a multidirectional lunge warm-up. Optiyou simplifies the equipment and leaves out loaded carries until routes are confirmed.
+Start with two days a week with a rest day between them. Alternate A and B. If you add a third day, continue the sequence on your next visit. Each session starts with the lift to practise while you are fresh. A pairs a squat with a horizontal press. B pairs a hip hinge with an overhead press. The remaining movements balance pulling, single-leg work and trunk control.
 
-#### Full body A
+#### A · Squat & press
 
-**Published approach** · [Total body A/B](https://www.youtube.com/watch?v=R6gZoAzAhCg)
-
-After the lunge warm-up, the squat and barbell bench each get three sets of five. Hip thrusts use 3–4 sets of 10–12 and loaded chins use three sets of 6–10 to fatigue. He adds 3–4 farmer carries of 50 steps and finishes with 2 × 12 face pulls.
-
-**Optiyou adaptation**
-
-Squat and bench press for 3 × 5, with hip thrusts between them. Weighted chins, farmer carries and face pulls follow. We use a bridge, dumbbell press and pulldown.
+Set up your rack first. After the squat, use one bench for pressing and rowing. Finish with a cable exercise to practise holding your torso steady.
 
 | Exercise | Station | Sets × reps |
 | --- | --- | --- |
 | Barbell squat | R1 · Squat rack 1 | 3 × 5 |
-| Glute bridge | M1 · Raised stretching mat | 3 × 10 |
 | Dumbbell press | D2 · Flat bench + dumbbells | 3 × 6 |
-| Lat pulldown | L1 · Lat pulldown | 3 × 8 |
-| Rope face pull | C1 · Dual Cable Cross | 2 × 12 |
+| One-arm row | D2 · Flat bench + dumbbells | 3 × 8 per side |
+| Anti-rotation press | C1 · Dual Cable Cross | 2 × 10 per side |
 
-#### Full body B
+#### B · Hinge & pull
 
-**Published approach** · [Total body A/B](https://www.youtube.com/watch?v=R6gZoAzAhCg)
-
-He prescribes 3 × 5 for both the deadlift and standing barbell press. The squat or reverse lunge gets 3–4 sets of ten. Barbell rows get three sets of 10–12, then overhead carries for 3–4 trips of 50 steps and two sets of twelve for shoulder control.
-
-**Optiyou adaptation**
-
-Deadlift and overhead press for 3 × 5, with squats or reverse lunges between them. Rows, overhead carries and shoulder work follow. We use a dumbbell hinge, reverse lunge and cable row.
+Begin with dumbbells for the hinge and press. Keep the reverse lunges light enough to stay balanced, then move to the pulldown and mat.
 
 | Exercise | Station | Sets × reps |
 | --- | --- | --- |
 | Romanian deadlift | D1 · Dumbbells | 3 × 6 |
-| Reverse lunge | D1 · Dumbbells | 2 × 10 per side |
 | Overhead press | D1 · Dumbbells | 3 × 6 |
-| Cable row | W1 · Low row station | 3 × 10 |
-| Rope face pull | C1 · Dual Cable Cross | 2 × 12 |
-
-### Pull · Push · Legs · Muscle growth
-
-Pull A → Push A → Legs A → rest. Follow with the B sessions and rest again. This rolling split suits experienced lifters. Add rest days as needed. His preferred order leaves recovery between legs and the next heavy pull. The two rotations vary the first lift and accessory work. Optiyou uses fewer sets, straight sets and simpler movements. Both leg days use a bilateral hinge in place of alternating single-leg hinges and sliding curls.
-
-#### Pull A
-
-**Published approach** · [Pull days](https://www.youtube.com/watch?v=IOl42YpK_Es)
-
-The deadlift has one working set of five after warm-ups. Chest-supported rows use 3 × 8–10, followed by three sets of high pulls and two or three of pullovers at 10–12 reps. Arms are paired. The closing floor drill uses three sets of 15–20.
-
-**Optiyou adaptation**
-
-A heavy set of five deadlifts leads into supported rows, high pulls, pullovers, paired arm work and a posterior-chain finisher. Our version starts with a dumbbell hinge and uses a bench-supported one-arm row.
-
-| Exercise | Station | Sets × reps |
-| --- | --- | --- |
-| Romanian deadlift | D1 · Dumbbells | 2 × 8 |
-| One-arm row | D2 · Flat bench + dumbbells | 3 × 10 per side |
-| One-arm high row | C1 · Dual Cable Cross | 2 × 12 per side |
-| Alternating curl | D1 · Dumbbells | 2 × 10 per side |
-| Rope pushdown | C1 · Dual Cable Cross | 2 × 12 |
-| Rear delt row | W1 · Low row station | 2 × 12 |
-
-#### Push A
-
-**Published approach** · [Push days](https://www.youtube.com/watch?v=HE45jVN7XKM)
-
-He leaves one or two reps in reserve on the bench. Crossovers get 3 × 10–12, standing dumbbell presses 4 × 8–10 and the extended side raises 3 × 12–15. Extensions and curls each get three sets of 10–12. Rotation finishes the day at 3 × 15–20.
-
-**Optiyou adaptation**
-
-Bench press for 4 × 4–6, then a downward crossover, shoulder press, extended lateral raises, paired arm work and external rotation. We use dumbbells and ordinary side raises.
-
-| Exercise | Station | Sets × reps |
-| --- | --- | --- |
-| Dumbbell press | D2 · Flat bench + dumbbells | 3 × 8 |
-| High-to-low fly | C1 · Dual Cable Cross | 2 × 12 |
-| Overhead press | D1 · Dumbbells | 2 × 10 |
-| Lateral raise | D1 · Dumbbells | 2 × 12 |
-| Lying triceps extension | D2 · Flat bench + dumbbells | 2 × 10 |
-| Cable external rotation | C1 · Dual Cable Cross | 2 × 15 per side |
-
-#### Legs A
-
-**Published approach** · [Leg days](https://www.youtube.com/watch?v=X6H4l9R3DnY)
-
-Squats use 4 × 4–6, leaving one or two reps. Thrusts get 3 × 8–10. Lunges and single-leg hinges get two or three sets of 10–12 per leg. Straight-knee calf raises finish the session at 3 × 15–20.
-
-**Optiyou adaptation**
-
-Squats lead into hip thrusts, reverse lunges, a hamstring exercise and standing calf raises. We use bodyweight bridges in place of thrusts.
-
-| Exercise | Station | Sets × reps |
-| --- | --- | --- |
-| Barbell squat | R1 · Squat rack 1 | 3 × 6 |
-| Glute bridge | M1 · Raised stretching mat | 3 × 10 |
-| Reverse lunge | D1 · Dumbbells | 2 × 10 per side |
-| Romanian deadlift | D1 · Dumbbells | 2 × 10 |
-| Standing calf raise | D1 · Dumbbells | 3 × 15 |
-
-#### Pull B
-
-**Published approach** · [Pull days](https://www.youtube.com/watch?v=IOl42YpK_Es)
-
-The wide-grip deadlift uses three sets of five with several reps left. Pull-ups use 3 × 6–8. The alternating rows get three sets of 10–12 each side and straight-arm cable work gets 2–3 × 12–15. Curls and pushdowns are paired, then face pulls for 3 × 15–20.
-
-**Optiyou adaptation**
-
-A wide-grip deadlift for 3 × 5 precedes weighted pull-ups, alternating rows, straight-arm cable work, arms and face pulls. We skip the second heavy hinge and start with a vertical pull.
-
-| Exercise | Station | Sets × reps |
-| --- | --- | --- |
+| Reverse lunge | D1 · Dumbbells | 2 × 8 per side |
 | Lat pulldown | L1 · Lat pulldown | 3 × 8 |
-| Cable row | W1 · Low row station | 3 × 10 |
-| One-arm high row | C1 · Dual Cable Cross | 2 × 10 per side |
-| Cross-body hammer curl | D1 · Dumbbells | 2 × 10 per side |
+| Reverse crunch | M1 · Raised stretching mat | 2 × 10 |
+
+### Push · Pull · Legs · Muscle growth
+
+Start with Push A, Pull A and Legs A on separate training days. Next time through, use the B sessions. Rest between visits as needed. Each day starts with a larger movement, then moves to more focused work. The A and B sessions change the first exercise or the angle of pull. Keep a separate record for each variation so the comparison stays useful.
+
+#### Push A · Chest
+
+Use the bench for pressing, then move to the cable station. Change the handle height to work the chest, side shoulders and triceps in sequence.
+
+| Exercise | Station | Sets × reps |
+| --- | --- | --- |
+| Dumbbell press | D2 · Flat bench + dumbbells | 3 × 10 |
+| Low-to-high fly | C1 · Dual Cable Cross | 2 × 12 |
+| Cable lateral raise | C1 · Dual Cable Cross | 2 × 12 per side |
 | Rope pushdown | C1 · Dual Cable Cross | 2 × 12 |
-| Rope face pull | C1 · Dual Cable Cross | 2 × 12 |
 
-#### Push B
+#### Pull A · Rows
 
-**Published approach** · [Push days](https://www.youtube.com/watch?v=HE45jVN7XKM)
+Start with a supported row. Follow with a pulldown, then use the low row for a wider elbow path to finish the back work.
 
-The overhead press uses 4 × 4–6, then the underhand dumbbell press gets 3 × 8–10. Rows and floor flys each get three sets of 10–12. A narrower barbell press for 3 × 6–8 pairs with curls for 3 × 10–12 before the serratus work.
+| Exercise | Station | Sets × reps |
+| --- | --- | --- |
+| One-arm row | D2 · Flat bench + dumbbells | 3 × 10 per side |
+| Lat pulldown | L1 · Lat pulldown | 3 × 10 |
+| Rear delt row | W1 · Low row station | 2 × 12 |
+| Alternating curl | D1 · Dumbbells | 2 × 10 per side |
 
-**Optiyou adaptation**
+#### Legs A · Squat
 
-Overhead pressing leads for 4 × 4–6. An underhand bench press, abduction rows, floor flys, close-grip pressing, curls and a push-up plus follow. We use a neutral press, cables and a serratus reach.
+Begin with the squat. Use a moderate hinge for the back of the thighs and finish the lower-body work with straight-knee calf raises.
+
+| Exercise | Station | Sets × reps |
+| --- | --- | --- |
+| Barbell squat | R1 · Squat rack 1 | 3 × 8 |
+| Romanian deadlift | D1 · Dumbbells | 3 × 10 |
+| Standing calf raise | D1 · Dumbbells | 3 × 15 |
+| Reverse crunch | M1 · Raised stretching mat | 2 × 10 |
+
+#### Push B · Shoulders
+
+Train the overhead press first. Follow it with a lateral raise while you have the dumbbells, then use a supported chest press and a light triceps exercise.
 
 | Exercise | Station | Sets × reps |
 | --- | --- | --- |
 | Overhead press | D1 · Dumbbells | 3 × 8 |
-| Dumbbell press | D2 · Flat bench + dumbbells | 3 × 10 |
-| Cable lateral raise | C1 · Dual Cable Cross | 2 × 12 per side |
-| Low-to-high fly | C1 · Dual Cable Cross | 2 × 12 |
+| Lateral raise | D1 · Dumbbells | 2 × 12 |
+| Chest press | P1 · Chest press | 3 × 10 |
 | Rope pushdown | C1 · Dual Cable Cross | 2 × 12 |
-| Dumbbell curl | D1 · Dumbbells | 2 × 10 |
-| Serratus cable punch | C1 · Dual Cable Cross | 2 × 12 per side |
 
-#### Legs B
+#### Pull B · Lats
 
-**Published approach** · [Leg days](https://www.youtube.com/watch?v=X6H4l9R3DnY)
-
-He retains the squat, thrust and lunge targets from the first rotation. He changes the hamstring exercise to two or three hard sets of sliding curls and uses bent-knee calf raises for three sets of 15–20.
-
-**Optiyou adaptation**
-
-The same squat, thrust and lunge sequence leads into the alternate hamstring and calf work. We keep the bridge and hinge, then switch to a seated raise to emphasize the soleus.
+Begin with a vertical pull. Use the cable row for a horizontal pull, then practise shoulder control and finish with a neutral grip curl.
 
 | Exercise | Station | Sets × reps |
 | --- | --- | --- |
-| Barbell squat | R1 · Squat rack 1 | 3 × 6 |
-| Glute bridge | M1 · Raised stretching mat | 3 × 10 |
-| Reverse lunge | D1 · Dumbbells | 2 × 10 per side |
-| Romanian deadlift | D1 · Dumbbells | 2 × 10 |
+| Lat pulldown | L1 · Lat pulldown | 3 × 10 |
+| Cable row | W1 · Low row station | 3 × 10 |
+| Rope face pull | C1 · Dual Cable Cross | 2 × 12 |
+| Cross-body hammer curl | D1 · Dumbbells | 2 × 10 per side |
+
+#### Legs B · Hinge
+
+Train the hinge first. Follow it with the seated leg press, then return to hip extension on the mat and finish with bent-knee calf raises.
+
+| Exercise | Station | Sets × reps |
+| --- | --- | --- |
+| Romanian deadlift | D1 · Dumbbells | 3 × 8 |
+| Leg press | B1 · Seated leg press | 3 × 10 |
+| Glute bridge | M1 · Raised stretching mat | 2 × 12 |
 | Seated calf raise | D2 · Flat bench + dumbbells | 3 × 15 |
 
-## Training by muscle group
+## Muscle guide
 
 ### Chest · Mid chest
 
-**Personal pick · Flat dumbbell bench press**
+A press brings the upper arms toward the middle of the chest. Dumbbells let each arm find its own path. A machine gives you a repeatable starting position.
 
-Cavaliere likes the freedom to adjust his arm path. The barbell makes small load increases easier. His ranking rewards heavy pressing, while cables let the arms travel farther across the body.
+**For strength**  
+Lead with the press you want to improve. Use the same bench or seat setting so you can compare sets across visits.
 
-His chest session pairs each press with a fly in the same direction. The flat block uses four progressively lighter sets of 6, 8, 10 and 12 presses, each followed by a horizontal crossover.
+**For muscle growth**  
+Choose the version that keeps the chest working through a comfortable stretch. Slow the return and press both sides evenly.
 
-**Optiyou options** · Dumbbell press · Chest press
-
-**ATHLEAN-X** · [Personal picks](https://www.youtube.com/watch?v=biwe4Ixnnpc) · [Chest ranking](https://www.youtube.com/watch?v=ykQlXirszbo) · [Chest routine](https://www.youtube.com/watch?v=89e518dl4I8)
+**Exercises** · Dumbbell press · Chest press
 
 ### Chest · Upper chest
 
-**Personal pick · Incline cable press**
+The upper fibres of the chest help move the arm up and across the body. Starting with low cables combines those two directions.
 
-Starting wide lets him press and draw the arms together at once. Jesse prefers a low-to-high fly. In his ranking, Cavaliere also rates incline dumbbell and barbell presses highly.
+**For strength**  
+Build pressing strength with a bench or machine press first. Use the upward fly afterward to practise the diagonal path with a light load.
 
-In the second chest block he pairs an incline press with an upward cable sweep. He discusses roughly 30–45° for the incline bench. Our cable fly trains the inward sweep alone.
+**For muscle growth**  
+Keep the bend in your elbows steady. If you have to shrug to finish, reduce the load or end the arc a little lower.
 
-**Optiyou options** · Low-to-high fly
-
-**ATHLEAN-X** · [Personal picks](https://www.youtube.com/watch?v=biwe4Ixnnpc) · [Upper chest](https://www.youtube.com/watch?v=YqFfh5IZUBs) · [Chest routine](https://www.youtube.com/watch?v=89e518dl4I8)
+**Exercises** · Low-to-high fly
 
 ### Chest · Lower chest
 
-**Personal pick · Weighted dip**
+High handles let you draw your arms toward the lower edge of your chest. Both arms should trace the same arc.
 
-He adds a half rep near the bottom to prolong the stretch. This is an advanced variation with substantial shoulder demands.
+**For strength**  
+Use this after a press. Keep the torso angle steady so a heavier stack never turns the movement into a bodyweight lean.
 
-His third chest block pairs dips with high-to-low crossovers. Optiyou uses the cable portion so you can train the downward path without a dip station.
+**For muscle growth**  
+Let the cables pull your arms apart slowly. Finish each rep at the same height without allowing the shoulders to tip forward.
 
-**Optiyou options** · High-to-low fly
-
-**ATHLEAN-X** · [Personal picks](https://www.youtube.com/watch?v=biwe4Ixnnpc) · [Chest routine](https://www.youtube.com/watch?v=89e518dl4I8)
+**Exercises** · High-to-low fly
 
 ### Chest · Serratus anterior
 
-**Technique · Cable jab**
+The serratus helps the shoulder blade glide around your rib cage. You can feel that movement in the last few centimetres of a reach.
 
-The press starts the movement. An extra reach at the end lets the shoulder blade glide around the rib cage. The upward angle adds a rotation demand.
+**For strength**  
+Use a light load and pause at full reach. A quiet torso makes it easier to tell whether the shoulder blade is doing the work.
 
-His second push day ends with a push-up plus. A light cable punch separates the reach from the press so you can practise it one side at a time.
+**For muscle growth**  
+Give the reach and the return equal attention. Stop the set when a shrug or a twist starts replacing the reach.
 
-**Optiyou options** · Serratus cable punch
-
-**ATHLEAN-X** · [Serratus work](https://www.youtube.com/watch?v=CEiqDwif3b4) · [Push days](https://www.youtube.com/watch?v=HE45jVN7XKM)
+**Exercises** · Serratus cable punch
 
 ### Back · Lats
 
-**Personal pick · One-arm high cable row**
+The lats draw the upper arm toward the ribs. A pulldown lets you use both arms together. A single handle lets you adjust the path on each side.
 
-He reaches high, then draws the elbow close to the body toward the hip. His broader ranking also rewards weighted pull-ups for vertical pulling and rows for horizontal pulling.
+**For strength**  
+Start with a pulldown while your grip is fresh. Use a repeatable grip width and keep the top and bottom of each rep consistent.
 
-His back routine opens with heavier work including deadlifts and weighted chins. A one-arm high row or rocking pulldown comes later for 2–3 sets of 10–12.
+**For muscle growth**  
+Try the high row one side at a time. Reach up between reps and bring the elbow toward your hip without turning your shoulders.
 
-**Optiyou options** · One-arm high row · Lat pulldown · One-arm row
-
-**ATHLEAN-X** · [Personal picks](https://www.youtube.com/watch?v=biwe4Ixnnpc) · [Back ranking](https://www.youtube.com/watch?v=w4vU3tzVM70) · [Back routine](https://www.youtube.com/watch?v=eE7dzM0iexc)
+**Exercises** · Lat pulldown · One-arm high row · One-arm row
 
 ### Back · Upper & mid back
 
-**Personal pick · Face pull**
+Rows bring your shoulder blades toward each other. A face pull also asks the shoulders to rotate outward, which makes it a lighter finishing movement.
 
-He values a pull that finishes with the hands apart and the shoulders rotating outward. A conventional row is easier to load for middle-back work.
+**For strength**  
+Use a braced row as your main pull. Pause briefly as the handle reaches you and keep your trunk angle steady.
 
-In the back session he uses dead rows for 2–3 sets of 8–10. In the full-body plan he finishes with two sets of 12 face pulls, resetting before each rep.
+**For muscle growth**  
+Let your shoulder blades spread as you reach forward. Pair rows with a few controlled face pulls if your shoulders still feel fresh.
 
-**Optiyou options** · Rope face pull · Cable row
-
-**ATHLEAN-X** · [Jeff and Jesse](https://www.youtube.com/watch?v=BR1sPQVrjrI) · [Face pull technique](https://www.youtube.com/watch?v=sHSY0Ao8QHs) · [Back routine](https://www.youtube.com/watch?v=eE7dzM0iexc) · [Total body A/B](https://www.youtube.com/watch?v=R6gZoAzAhCg)
+**Exercises** · Cable row · Rope face pull
 
 ### Back · Upper traps
 
-**Ranked first · Trap-bar shrug**
+The upper traps lift the shoulder blades. Dumbbells at your sides leave a clear path for that short vertical movement.
 
-The centred handles let the arms hang beside the body while the shoulder blades elevate. Dumbbells give a similar hand position and are easier to find.
+**For strength**  
+Hold the top position for a moment. Increase the load only if you can still reach the same height without bouncing.
 
-His back routine alternates Y and W raises before finishing with progressively longer shrug sets. Use the simpler dumbbell shrug here for elevation and keep rowing for the mid back.
+**For muscle growth**  
+Lower fully between reps and keep your head still. If grip fatigue cuts sets short, try shrugs earlier in the workout.
 
-**Optiyou options** · Dumbbell shrug
-
-**ATHLEAN-X** · [Trap ranking](https://www.youtube.com/watch?v=w7OSC-RfKOI) · [Back routine](https://www.youtube.com/watch?v=eE7dzM0iexc)
+**Exercises** · Dumbbell shrug
 
 ### Back · Lower back
 
-**Technique · Glute bridge**
+During a hip hinge, the muscles along your spine help hold the trunk steady as the hips move. A bridge lets you practise hip extension with your upper back supported.
 
-His lower-back discussion uses the glutes to produce hip extension while the lumbar spine stays steady. The bridge trains hip extension with a steady trunk.
+**For strength**  
+Choose a hinge depth you can repeat with a steady spine. Use a side view or a coach to check where your pelvis stops moving.
 
-He demonstrates ten bridges with five-second holds. A standing hip hinge adds a different challenge to maintaining trunk position under load.
+**For muscle growth**  
+Begin with short, controlled hinges. If holding the trunk steady becomes the limit, finish hip work with a supported bridge.
 
-**Optiyou options** · Glute bridge · Romanian deadlift
-
-**ATHLEAN-X** · [Back and glutes](https://www.youtube.com/watch?v=ydT74SAts7M) · [Glute ranking](https://www.youtube.com/watch?v=1jp2uhfO8M0)
+**Exercises** · Romanian deadlift · Glute bridge
 
 ### Shoulders · Front delts
 
-**Personal pick · Dumbbell front raise**
+The front shoulder helps raise your arm forward. Overhead pressing also uses the triceps, while a front raise keeps the elbow angle nearly fixed.
 
-He likes an incline seat to start the arm farther behind the torso. A standing raise simplifies setup. Overhead pressing already involves the front delts.
+**For strength**  
+Put overhead work first on the day you want to improve it. Finish each press with your ribs stacked over your hips.
 
-His shoulder workout starts with overhead presses for 12, 8, 6 and 6 reps. Later he combines rear, side and front work for seven reps in each direction.
+**For muscle growth**  
+Count the pressing you already do. Add front raises only when you want more direct work and can keep your torso still.
 
-**Optiyou options** · Front raise · Overhead press
-
-**ATHLEAN-X** · [Personal picks](https://www.youtube.com/watch?v=biwe4Ixnnpc) · [Shoulder ranking](https://www.youtube.com/watch?v=tZafawk3arc) · [Shoulder routine](https://www.youtube.com/watch?v=jv31A4Ab4nA)
+**Exercises** · Overhead press · Front raise
 
 ### Shoulders · Side delts
 
-**Personal pick · Cheat lateral raise**
+The side shoulder lifts the arm away from the body. A cable can provide resistance near the start of the lift. A dumbbell feels most demanding closer to shoulder height.
 
-He uses momentum to lift a heavier weight, then controls the descent. His separate ranking favours the cable raise for tension low in the arc. Both Optiyou options use strict reps.
+**For strength**  
+Treat each raise as a control exercise. Build a steady path and a clean pause before trying a larger load.
 
-Push day one uses lateral raises with an extra half rep for three sets of 12–15 after pressing. Start with ordinary, controlled raises before adding complexity.
+**For muscle growth**  
+Use a cable for one arm at a time or dumbbells for both. Keep the lifting height consistent through the final rep.
 
-**Optiyou options** · Cable lateral raise · Lateral raise
-
-**ATHLEAN-X** · [Personal picks](https://www.youtube.com/watch?v=biwe4Ixnnpc) · [Shoulder ranking](https://www.youtube.com/watch?v=tZafawk3arc) · [Push days](https://www.youtube.com/watch?v=HE45jVN7XKM)
+**Exercises** · Cable lateral raise · Lateral raise
 
 ### Shoulders · Rear delts
 
-**Personal pick · Wide-elbow seated row**
+Moving the upper arm outward and back shifts the work toward the back of the shoulder. A wider elbow path distinguishes this row from a lat-focused pull.
 
-A wider elbow path shifts the emphasis away from the tucked lat row. In his rankings the rear delt row also stands out because it can be loaded gradually.
+**For strength**  
+Use a stable seated position. Pause with elbows wide and shoulders relaxed before returning to the start.
 
-He puts rear-delt work first in the three-way raise sequence. The shoulder routine closes with three sets of 15 face pulls, adding outward rotation.
+**For muscle growth**  
+Choose the rear delt row when you want to focus on moving the arms back. A face pull adds outward rotation and usually needs a lighter load.
 
-**Optiyou options** · Rear delt row
-
-**ATHLEAN-X** · [Personal picks](https://www.youtube.com/watch?v=biwe4Ixnnpc) · [Shoulder ranking](https://www.youtube.com/watch?v=tZafawk3arc) · [Shoulder routine](https://www.youtube.com/watch?v=jv31A4Ab4nA)
+**Exercises** · Rear delt row · Rope face pull
 
 ### Shoulders · Rotator cuff
 
-**Routine choice · External rotation**
+The rotator cuff helps steady the shoulder joint. External rotation turns your forearm out while the upper arm stays close to your side.
 
-Pressing and pulling already involve strong internal rotators. Cavaliere includes deliberate outward rotation to train the smaller muscles that turn the upper arm outward.
+**For strength**  
+Practise a small, smooth arc with light resistance. End the set when your elbow starts drifting away from your ribs.
 
-The first push workout closes with three light sets of 15–20. Use resistance you can control with the elbow still. This is general training guidance.
+**For muscle growth**  
+Keep the load modest and the return slow. Add a clean rep before considering a heavier cable setting.
 
-**Optiyou options** · Cable external rotation
-
-**ATHLEAN-X** · [Cuff training](https://www.youtube.com/watch?v=tBR4N95asKo) · [Push days](https://www.youtube.com/watch?v=HE45jVN7XKM)
+**Exercises** · Cable external rotation
 
 ### Arms · Biceps
 
-**Personal pick · Strict barbell curl into cheat curl**
+The biceps bend the elbow and turn the palm upward. Alternating dumbbells let you practise that turn on each side. A cable gives you a consistent line of pull.
 
-He extends a strict set with assisted reps and slow lowering. In his comparison of individual exercises, the standing alternating dumbbell curl ranks first for its freedom to turn the palm up.
+**For strength**  
+Keep the shoulder still so you can compare elbow strength over time. Use the same grip and range on each visit.
 
-His dedicated workout pairs cheat curls with drag curls for three rounds, then weighted chins with shorter chin reps. Incline curls and changes of grip finish the session. Optiyou uses strict curls.
+**For muscle growth**  
+Turn the palm up as you curl and lower slowly. If the last few reps need a swing, choose a lighter weight.
 
-**Optiyou options** · Alternating curl · Dumbbell curl · Cable curl
-
-**ATHLEAN-X** · [Personal picks](https://www.youtube.com/watch?v=biwe4Ixnnpc) · [Biceps ranking](https://www.youtube.com/watch?v=6g57DJntRXk) · [Biceps routine](https://www.youtube.com/watch?v=gozU3CUIizs)
+**Exercises** · Alternating curl · Dumbbell curl · Cable curl
 
 ### Arms · Brachialis
 
-**Personal pick · Cross-body hammer curl**
+The brachialis bends your elbow regardless of hand position. A thumb-up grip offers a different way to train the elbow flexors after palm-up curls.
 
-Both hosts choose a thumb-up curl across the torso. Reducing palm-up rotation shifts some emphasis from the biceps toward other elbow flexors.
+**For strength**  
+Start on the less confident side and match its clean reps on the other. Keep the wrist straight as the weight rises.
 
-His biceps session changes forearm position at the end. A neutral-grip curl fits there as a separate accessory after palm-up curls.
+**For muscle growth**  
+Bring the weight across your torso with a quiet upper arm. Alternate sides slowly enough that each rep starts from stillness.
 
-**Optiyou options** · Cross-body hammer curl
-
-**ATHLEAN-X** · [Jeff and Jesse](https://www.youtube.com/watch?v=BR1sPQVrjrI) · [Biceps routine](https://www.youtube.com/watch?v=gozU3CUIizs)
+**Exercises** · Cross-body hammer curl
 
 ### Arms · Triceps
 
-**Personal pick · Lying triceps extension**
+The triceps straighten the elbow. Moving the upper arm toward your head during a lying extension puts the long head in a more lengthened position than a pushdown.
 
-Lowering behind the head places the long head under stretch. His ranking also puts this variation first. A close-grip press lets you involve the chest and move heavier loads.
+**For strength**  
+Use a pushdown after your main press. Pick a cable height and stance you can repeat, and keep your elbows in place.
 
-The triceps session starts with heavier pin presses and dips, then combines a cable pushaway with pushdowns before extensions. Push day one pairs extensions with curls for three rounds of 10–12.
+**For muscle growth**  
+Try lying extensions if the position is comfortable. Keep the weights beside your head and use pushdowns if the overhead position feels awkward.
 
-**Optiyou options** · Lying triceps extension · Rope pushdown
-
-**ATHLEAN-X** · [Personal picks](https://www.youtube.com/watch?v=biwe4Ixnnpc) · [Triceps ranking](https://www.youtube.com/watch?v=ZrAiIvpZvhM) · [Triceps routine](https://www.youtube.com/watch?v=tMyFe-IL7Ks) · [Push days](https://www.youtube.com/watch?v=HE45jVN7XKM)
+**Exercises** · Rope pushdown · Lying triceps extension
 
 ### Arms · Forearms & grip
 
-**Compared options · Loaded carry or wrist roller**
+Forearm rotation changes which way your palm faces. Supporting the elbow makes that small movement easier to isolate. Rows and hinges also challenge your grip.
 
-Carries challenge sustained grip. Reversing the wrist roller targets opposite sides of the forearm. Their comparison gives separate reasons for both choices.
+**For strength**  
+Practise turning a very light weight with a steady wrist. Leave direct forearm work until after lifts that depend on your grip.
 
-His forearm workout adds wrist deviation and forearm rotation for two sets of 12–15, plus grip holds. The rotation drill below covers just one of those functions.
+**For muscle growth**  
+Use a comfortable arc in both directions. Keep the same hand position on the weight so the lever stays consistent.
 
-**Optiyou options** · Wrist rotation
-
-**ATHLEAN-X** · [Jeff and Jesse](https://www.youtube.com/watch?v=BR1sPQVrjrI) · [Forearm routine](https://www.youtube.com/watch?v=4EkKhkSNjWY)
+**Exercises** · Wrist rotation
 
 ### Legs · Quads
 
-**Top tier · Front squat and belt squat**
+The quads straighten the knee as you stand or press a platform away. A rack demands balance and bracing. A seated press supports your trunk.
 
-An upright torso lets the knees travel while the quads work. He also values unilateral options including Bulgarian split squats and reverse lunges.
+**For strength**  
+Choose one main squat or press and practise it first. Use the same stance and repeatable depth to track improvement.
 
-His split uses a barbell squat for four sets of 4–6 with one or two good reps left. Reverse lunges follow hip thrusts for 2–3 sets of 10–12 per leg.
+**For muscle growth**  
+Try the leg press if balancing limits your squats. A reverse lunge adds single-leg work when you have room to step back.
 
-**Optiyou options** · Barbell squat · Dumbbell squat · Leg press · Reverse lunge
-
-**ATHLEAN-X** · [Quad ranking](https://www.youtube.com/watch?v=Ud9hEOxJMpQ) · [Leg days](https://www.youtube.com/watch?v=X6H4l9R3DnY)
+**Exercises** · Barbell squat · Dumbbell squat · Leg press · Reverse lunge
 
 ### Legs · Glutes
 
-**Ranked first · Barbell hip thrust**
+Your glutes extend the hips. A bridge challenges the finish of that motion, while lunges and hinges start with the hips more deeply bent.
 
-The thrust loads hip extension near the top. Romanian deadlifts, forward step-ups and cable pull-throughs provide different resistance profiles.
+**For strength**  
+Practise a strong, level finish on bridges. Use a hinge or reverse lunge when you want to work through a longer range.
 
-He places three sets of 8–10 thrusts after squats and before reverse lunges. The floor bridge has less range and a different loading ceiling. It is a starting option.
+**For muscle growth**  
+Pair a lunge or hinge with a bridge. Pause briefly at the top of the bridge and keep the lower back comfortable.
 
-**Optiyou options** · Glute bridge
-
-**ATHLEAN-X** · [Glute ranking](https://www.youtube.com/watch?v=1jp2uhfO8M0) · [Leg days](https://www.youtube.com/watch?v=X6H4l9R3DnY)
+**Exercises** · Glute bridge · Reverse lunge · Romanian deadlift
 
 ### Legs · Hamstrings
 
-**Routine choice · Single-leg Romanian deadlift**
+The hamstrings lengthen as the hips move back with softly bent knees. A Romanian deadlift trains their role in hip extension. Knee curls train a different function.
 
-A hinge loads the hamstrings as the hips move back. A sliding leg curl adds knee flexion. His ranking also rates the bilateral Romanian deadlift highly.
+**For strength**  
+Keep the dumbbells close and practise the same hip path each time. Finish the descent when the hips stop moving back.
 
-He alternates single-leg hinges for 2–3 sets of 10–12 per side with sliding bridge curls on the next leg day. The dumbbell hinge here uses both legs and covers hip extension only.
+**For muscle growth**  
+Use a slow descent and come up smoothly. A consistent stretch is a better depth cue than the distance to the floor.
 
-**Optiyou options** · Romanian deadlift
-
-**ATHLEAN-X** · [Leg days](https://www.youtube.com/watch?v=X6H4l9R3DnY) · [Glute ranking](https://www.youtube.com/watch?v=1jp2uhfO8M0)
+**Exercises** · Romanian deadlift
 
 ### Legs · Adductors
 
-**Routine choice · Goblet side lunge**
+A side lunge lengthens the inner thigh on one side as the other hip takes your weight. The adductors help bring your legs together again.
 
-Stepping out lengthens the inner thigh. Actively drawing the feet back together gives the adductors a role on the return.
+**For strength**  
+Learn to return from a short step without losing balance. Add distance gradually before adding load.
 
-His leg routine pairs side-to-side work with direct outer-hip work. Practise returning from a short step before adding weight or depth.
+**For muscle growth**  
+Keep the working foot planted and control the shift from side to side. Begin with the side that has less comfortable range.
 
-**Optiyou options** · Goblet side lunge
-
-**ATHLEAN-X** · [Inner and outer thigh](https://www.youtube.com/watch?v=RjexvOAsVtI)
+**Exercises** · Goblet side lunge
 
 ### Legs · Hip abductors
 
-**Routine choice · Band side step**
+The muscles on the outside of the hip move the leg sideways and help keep your pelvis level when standing on one leg.
 
-The band resists moving the thigh away from the midline. Keeping tension on the return makes the trailing hip work as well.
+**For strength**  
+Take small steps against a light loop. Build up the distance you can cover with level hips before choosing a firmer band.
 
-He builds a lateral stepping ladder up to ten. Optiyou uses straight sets with the same step count each way for easier logging.
+**For muscle growth**  
+Keep some tension as the trailing leg follows. Count steps in each direction and use the same band position next time.
 
-**Optiyou options** · Band side step
-
-**ATHLEAN-X** · [Inner and outer thigh](https://www.youtube.com/watch?v=RjexvOAsVtI)
+**Exercises** · Band side step
 
 ### Legs · Calves
 
-**Alternating pair · Standing and seated raises**
+Both calf muscles help lift the heel. A straighter knee gives the gastrocnemius a greater role. A bent knee places more emphasis on the soleus.
 
-The straighter knee gives the gastrocnemius a greater role. Bending the knee shifts emphasis toward the soleus. Pause instead of bouncing through the bottom.
+**For strength**  
+Use a steady support and pause at the top. Work through a repeatable range without bouncing off the floor.
 
-The leg split rotates the standing and seated versions between sessions. Both use three sets of 15–20 at the end of the workout.
+**For muscle growth**  
+Try standing raises in one session and seated raises in the next. Let your heels settle between reps and compare each variation separately.
 
-**Optiyou options** · Standing calf raise · Seated calf raise
-
-**ATHLEAN-X** · [Leg days](https://www.youtube.com/watch?v=X6H4l9R3DnY) · [Calf mechanics](https://www.youtube.com/watch?v=3jTwNTm1EBE)
+**Exercises** · Standing calf raise · Seated calf raise
 
 ### Core · Abs
 
-**Ranked first · Sliding tuck**
+Rolling the pelvis toward the ribs shortens the abdominal muscles. The small lift of the tailbone is the part to watch in a reverse crunch.
 
-He prioritizes rolling the pelvis toward the rib cage. Pulling the knees in with no pelvic motion lets hip flexors do much of the work.
+**For strength**  
+Start each rep from stillness. Build control by briefly holding the pelvic curl before lowering.
 
-His beginner circuit uses timed intervals of 30–60 seconds, starting with a reverse crunch and progressing through circles, tucks and plank variations. Our version counts controlled repetitions.
+**For muscle growth**  
+Exhale as you curl and take your time on the return. End the set when you need leg momentum to lift your pelvis.
 
-**Optiyou options** · Reverse crunch
-
-**ATHLEAN-X** · [Ab ranking](https://www.youtube.com/watch?v=TqXwI1MWZks) · [Core routine](https://www.youtube.com/watch?v=qk97w6ZmV90)
+**Exercises** · Reverse crunch
 
 ### Core · Obliques
 
-**Technique · Cable press-out**
+A cable pulling from one side tries to turn your trunk. Reaching farther forward gives that pull more leverage and asks your obliques to resist it.
 
-Moving the hands away from the body lengthens the lever. The obliques resist the sideways pull without turning the torso. Suitcase carries challenge resistance to side bending.
+**For strength**  
+Hold each reach for a breath with your hips and shoulders facing forward. Match the distance on both sides.
 
-He shows standing and kneeling versions of the press. The beginner circuit also includes resisted step-outs and a plank pushaway, combining resistance to rotation and extension.
+**For muscle growth**  
+Extend the arms slowly and keep the handle centred. Increase the reach only as far as you can keep your trunk still.
 
-**Optiyou options** · Anti-rotation press
-
-**ATHLEAN-X** · [Oblique training](https://www.youtube.com/watch?v=Goe-ODprA1A) · [Ab ranking](https://www.youtube.com/watch?v=TqXwI1MWZks) · [Core routine](https://www.youtube.com/watch?v=qk97w6ZmV90)
+**Exercises** · Anti-rotation press

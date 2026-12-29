@@ -112,7 +112,7 @@ private struct GymPlanner: UIViewRepresentable {
             guard let url = action.request.url else { return .cancel }
             if url.isFileURL && url.lastPathComponent == "index.html" { return .allow }
             if url.absoluteString == "about:blank" { return .allow }
-            let hosts = ["www.youtube.com", "acsm.org", "www.surrey.ca", "www.acefitness.org", "www.mayoclinic.org"]
+            let hosts = ["www.surrey.ca"]
             if action.navigationType == .linkActivated, url.scheme == "https", hosts.contains(url.host ?? "") {
                 await UIApplication.shared.open(url)
             }

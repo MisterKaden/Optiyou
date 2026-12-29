@@ -7,7 +7,6 @@ try {s=restoreTraining(JSON.parse(localStorage.getItem(storeKey)));}catch{volati
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(s));}catch{volatile=true;}}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const city='https://www.surrey.ca/parks-recreation/recreation-facilities/cloverdale-recreation-centre';
-const guideURL=ex=>exercises[ex][5].startsWith('https:')?exercises[ex][5]:'https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/'+exercises[ex][5];
 const btn=(text,action,cls='',label='')=>`<button type="button" class="${cls}" data-act="${action}" ${label?'aria-label="'+esc(label)+'"':''}>${text}</button>`;
 const link=(url,text)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 const count=i=>s.logs.filter(l=>l.index===i).length;
@@ -127,8 +126,8 @@ function station(id,ex=stations[id][2][0]){
  dialog(name,`<div class="line equipmentHero">${thumb(id)}<div class="grow"><strong>${id} · Level ${levelOf(id)+1} draft</strong><p class="tiny">${listed?'Type listed by Surrey':'Example equipment · verify on site'}</p></div></div>
  ${moves.length>1?`<label>Movement<select id="movement">${moves.map(m=>`<option value="${m}" ${ex===m?'selected':''}>${exercises[m][0]}</option>`).join('')}</select></label>`:''}
  ${info?`<hr><h3>${info[0]}</h3><div class="cues">${['Set up','Do','Avoid'].map((label,i)=>`<div><strong>${label}</strong><p>${info[2+i]}</p></div>`).join('')}</div>
- ${link(guideURL(ex),guideURL(ex).includes('youtube.com')?'ATHLEAN-X · Related video':'View exercise guide')}<small>Follow the machine placard. Ask staff if unsure. Stop if you feel pain.</small>
- <div class="soft">Last session here<p>${last(id,ex).map(logged).join(' · ')||'No sets recorded'}</p></div>
+<small>Follow the machine placard. Ask staff if unsure. Stop if you feel pain.</small>
+ ${coaching(id,ex)}
  ${s.items.some(it=>it.id===id&&it.ex===ex)?btn('Show in workout','go:'+s.items.findIndex(it=>it.id===id&&it.ex===ex),'primary'):!s.started?btn('Add to today’s workout','add:'+id+':'+ex,'primary'):''}`:'<p>Inventory only. Exercise guidance for this equipment is pending a site check.</p>'}
  ${info?relatedGuide(ex):''}
  <label>My setup notes<textarea id="notes" rows="2" maxlength="400" placeholder="Seat height, grip or setup cues">${esc(s.notes[id])}</textarea></label>
@@ -236,6 +235,17 @@ function handle(act){
  const [action,a,b,c]=act.split(':'),i=Number(a);
  switch(action){
  case 'close':sheet.close();return;
+ case 'goal':{
+  if(!['strength','growth'].includes(a))return;
+  s.goal=a;save();
+  document.querySelectorAll('.goal button').forEach(el=>{
+   const selected=el.dataset.act.split(':')[1]===a;
+   el.classList.toggle('chosen',selected);
+   el.setAttribute('aria-pressed',String(selected));
+  });
+  if(b)libraryDetail(+b);
+  return;
+ }
  case 'principles':principles();return;
  case 'muscle':libraryDetail(i);return;
  case 'program':programView(i);return;
@@ -243,7 +253,7 @@ function handle(act){
  case 'saveProgram':{
   const count=saveProgram(s,programs[i]);
   if(!count)return;
-  save();programView(i);return;
+  render();programView(i);return;
  }
  case 'useSession':
   if(!saveSession(s,programs[i].sessions[+b]))return;
@@ -286,8 +296,8 @@ function handle(act){
   s.plans[k]={name:editor.name.trim(),items:editor.items};
   if(!s.started){s.selected=k;s.items=structuredClone(editor.items);tab=0;focusItem(0);window.scrollTo(0,0);}break;
  }
- case 'select':if(s.started)return;s.selected=i;s.items=structuredClone(s.plans[i].items);focusItem(0);tab=0;window.scrollTo(0,0);break;
- case 'add':if(s.started)return;large=false;s.items.push({id:a,ex:b,...(targets[b]||{sets:3,reps:8})});focusItem(s.items.length-1);tab=0;notice('Added for today');break;
+ case 'select':if(s.started)return;s.selected=i;matchGoal(s,s.plans[i]);s.items=structuredClone(s.plans[i].items);focusItem(0);tab=0;window.scrollTo(0,0);break;
+ case 'add':if(s.started)return;large=false;s.items.push({id:a,ex:b,...startingTarget(b,s.goal)});focusItem(s.items.length-1);tab=0;notice('Added for today');break;
  }
  sheet.close();render();
  if(['later','swap','undo','add','go'].includes(action))revealExercise(true);

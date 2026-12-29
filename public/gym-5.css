@@ -297,7 +297,6 @@ details>.outline{margin:10px 0}
 .programs small:first-child,.soft small:first-child{color:#32599f;font-weight:550}
 .saved{margin:10px 0 18px}
 .guideTools{grid-template-columns:auto minmax(0,420px);justify-content:space-between}
-.guideTools .primary{padding:12px 18px}
 #library{grid-template-columns:repeat(3,minmax(0,1fr))}
 #library h2{padding-bottom:12px}
 .muscleRow,.guideMove{border-radius:0;border-top:1px solid var(--line);padding:13px 0}
@@ -308,10 +307,6 @@ details>.outline{margin:10px 0}
 .guideMove{font-size:16px;min-height:67px;padding:7px 0}
 small+.guideMove{margin-top:12px}
 .stack h3+p,.soft small+h3{margin-top:6px}
-.refs{display:flex;gap:4px 14px;flex-wrap:wrap}
-.refs a{display:flex;align-items:center;min-height:40px;gap:6px;font-size:14px;text-decoration:none;font-weight:500}
-.refs .ico{width:12px}
-.attribution{padding-bottom:30px;font-size:14px;margin-top:12px}
 
 @media(max-width:1040px){#library{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){
@@ -320,7 +315,11 @@ small+.guideMove{margin-top:12px}
  .programs .thumb{width:27%}
  .programs strong{font-size:20px}
  .programs .action small{font-size:12px}
- .guideTools .primary{justify-content:flex-start}
- .guideTools .ico:last-child{margin-left:auto}
  #library{grid-template-columns:minmax(0,1fr);gap:16px}
 }
+
+.group.goal button{flex:1;min-height:40px;padding:7px 13px;white-space:nowrap}
+.goalHelp{font-size:14px;padding:0;color:var(--blue);font-weight:500;margin:0 0 14px}
+.guideTools{margin-bottom:4px}
+.soft p+small{display:block;margin-top:10px}
+@media(max-width:360px){.group.goal button{font-size:13px;padding-inline:6px}}
