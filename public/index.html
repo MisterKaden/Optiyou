@@ -17,7 +17,8 @@
     <meta property="og:url" content="https://optiyou.co" />
     <meta property="og:image" content="/optiyou-preview.svg" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v=20261228" />
+    <script src="/waitlist.js?v=20261228" defer></script>
   </head>
   <body>
     <main class="shell">
@@ -36,11 +37,16 @@
             <span>OptiFit</span>
             <span>Confidence</span>
           </div>
-          <div class="actions" aria-label="Primary links">
-            <a href="mailto:hello@optiyou.co?subject=Optiyou%20waitlist" class="button primary">Join the waitlist</a>
+          <form class="waitlist" id="waitlist-form" novalidate>
+            <label class="visually-hidden" for="waitlist-email">Email address</label>
+            <input class="waitlist-email" id="waitlist-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required />
+            <input class="waitlist-trap" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="button primary">Join the waitlist</button>
             <a href="#how" class="button secondary">See how it works</a>
-          </div>
-          <p class="fine">Launching first on iPhone. Android to follow.</p>
+          </form>
+          <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite"></p>
+          <noscript><p class="fine"><a href="mailto:hello@optiyou.co?subject=Optiyou%20waitlist">Email hello@optiyou.co to join the waitlist.</a></p></noscript>
+          <p class="fine">Launching first on iPhone. Android to follow. Your email is used only to tell you when Optiyou is ready.</p>
         </div>
         <div class="signal-panel" aria-label="Optiyou scan result preview">
           <img src="/optiyou-preview.svg" alt="Optiyou scan result preview" />

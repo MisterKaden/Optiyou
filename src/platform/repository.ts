@@ -136,6 +136,46 @@ export interface ContributionReviewQueueItem {
   }>;
 }
 
+interface WaitlistSignupRow {
+  id: string;
+  email: string;
+  source: string;
+  status: "active" | "archived";
+  referrer: string | null;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
+  cf_country: string | null;
+  created_at: string;
+  updated_at: string;
+  last_seen_at: string;
+}
+
+export interface WaitlistSignup {
+  id: string;
+  email: string;
+  source: string;
+  status: "active" | "archived";
+  referrer?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  cfCountry?: string;
+  createdAt: string;
+  updatedAt: string;
+  lastSeenAt: string;
+}
+
+export interface WaitlistSignupInput {
+  email: string;
+  source: string;
+  referrer?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  cfCountry?: string;
+}
+
 export type ContributionReviewDecision = "needs_review" | "approved" | "rejected";
 
 const REQUIRED_UPLOAD_KINDS: UploadKind[] = ["front_package", "nutrition_label", "ingredients_label"];
@@ -328,6 +368,78 @@ export async function listAlternatives(env: Env, product: FoodProduct): Promise<
   }
 
   return products;
+}
+
+export async function createWaitlistSignup(
+  env: Env,
+  input: WaitlistSignupInput
+): Promise<{ signup: WaitlistSignup; alreadyJoined: boolean }> {
+  const existing = await env.DB.prepare(`
+    SELECT id
+    FROM waitlist_signups
+    WHERE email = ?
+    LIMIT 1
+  `).bind(input.email).first<{ id: string }>();
+
+  await env.DB.prepare(`
+    INSERT INTO waitlist_signups (
+      id, email, source, status, referrer, utm_source, utm_medium, utm_campaign, cf_country, last_seen_at
+    ) VALUES (?, ?, ?, 'active', ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+    ON CONFLICT(email) DO UPDATE SET
+      source = excluded.source,
+      status = 'active',
+      referrer = COALESCE(excluded.referrer, waitlist_signups.referrer),
+      utm_source = COALESCE(excluded.utm_source, waitlist_signups.utm_source),
+      utm_medium = COALESCE(excluded.utm_medium, waitlist_signups.utm_medium),
+      utm_campaign = COALESCE(excluded.utm_campaign, waitlist_signups.utm_campaign),
+      cf_country = COALESCE(excluded.cf_country, waitlist_signups.cf_country),
+      updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
+      last_seen_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+  `).bind(
+    `waitlist_${crypto.randomUUID()}`,
+    input.email,
+    input.source,
+    input.referrer ?? null,
+    input.utmSource ?? null,
+    input.utmMedium ?? null,
+    input.utmCampaign ?? null,
+    input.cfCountry ?? null
+  ).run();
+
+  const row = await env.DB.prepare(`
+    SELECT id, email, source, status, referrer, utm_source, utm_medium, utm_campaign, cf_country,
+           created_at, updated_at, last_seen_at
+    FROM waitlist_signups
+    WHERE email = ?
+    LIMIT 1
+  `).bind(input.email).first<WaitlistSignupRow>();
+
+  if (!row) {
+    throw new Error("Waitlist signup was not persisted.");
+  }
+
+  return {
+    signup: waitlistSignupFromRow(row),
+    alreadyJoined: Boolean(existing)
+  };
+}
+
+export async function listWaitlistSignups(
+  env: Env,
+  options: { limit?: number; status?: "active" | "archived" } = {}
+): Promise<WaitlistSignup[]> {
+  const limit = Math.min(Math.max(options.limit ?? 200, 1), 5000);
+  const status = options.status ?? null;
+  const rows = await env.DB.prepare(`
+    SELECT id, email, source, status, referrer, utm_source, utm_medium, utm_campaign, cf_country,
+           created_at, updated_at, last_seen_at
+    FROM waitlist_signups
+    WHERE (? IS NULL OR status = ?)
+    ORDER BY created_at DESC
+    LIMIT ${limit}
+  `).bind(status, status).all<WaitlistSignupRow>();
+
+  return rows.results.map(waitlistSignupFromRow);
 }
 
 export async function createContributionShell(
@@ -653,6 +765,23 @@ async function groupCount(env: Env, sql: string): Promise<Record<string, number>
     }));
     return {};
   }
+}
+
+function waitlistSignupFromRow(row: WaitlistSignupRow): WaitlistSignup {
+  return {
+    id: row.id,
+    email: row.email,
+    source: row.source,
+    status: row.status,
+    referrer: row.referrer ?? undefined,
+    utmSource: row.utm_source ?? undefined,
+    utmMedium: row.utm_medium ?? undefined,
+    utmCampaign: row.utm_campaign ?? undefined,
+    cfCountry: row.cf_country ?? undefined,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    lastSeenAt: row.last_seen_at
+  };
 }
 
 async function loadProductFromRow(env: Env, row: ProductRow): Promise<FoodProduct> {

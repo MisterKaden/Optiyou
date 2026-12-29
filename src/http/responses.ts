@@ -47,6 +47,10 @@ export function withResponseHeaders(response: Response, url: URL): Response {
     headers.set(key, value);
   }
 
+  if (url.pathname === "/admin" || url.pathname.startsWith("/admin/") || url.pathname.startsWith("/v1/")) {
+    headers.set("X-Robots-Tag", "noindex");
+  }
+
   if (STATIC_ASSET_PATTERN.test(url.pathname)) {
     headers.set("Cache-Control", "public, max-age=31536000, immutable");
   } else if (!headers.has("Cache-Control")) {

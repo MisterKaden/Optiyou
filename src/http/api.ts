@@ -16,6 +16,7 @@ import { includeUnverified, isUserVisible, visibilityLabel } from "../platform/v
 import { planRefresh } from "../ingestion/refresh.ts";
 import {
   createContributionShell,
+  createWaitlistSignup,
   ensureUser,
   findProductByGtin,
   getAdminMetrics,
@@ -23,13 +24,15 @@ import {
   listContributionReviewQueue,
   listEvidenceCards,
   listScanHistory,
+  listWaitlistSignups,
   loadProfile,
   markUploadReceived,
   recordScan,
   reviewContribution,
-  searchProducts
+  searchProducts,
+  type WaitlistSignup
 } from "../platform/repository.ts";
-import { errorResponse, HttpError, jsonResponse, readJsonBody } from "./responses.ts";
+import { errorResponse, HttpError, jsonResponse, readJsonBody, withResponseHeaders } from "./responses.ts";
 import type { FoodProduct, PersonalizationProfile, ProductCard, ScanRequestBody } from "../platform/types.ts";
 
 interface RuntimeContext {
@@ -66,6 +69,10 @@ export async function handleApiRequest(request: Request, env: Env, ctx: RuntimeC
 
     if (request.method === "POST" && url.pathname === "/v1/auth/apple") {
       return await handleAppleSignIn(request, env);
+    }
+
+    if (request.method === "POST" && url.pathname === "/v1/waitlist") {
+      return await handleWaitlistSignup(request, env);
     }
 
     if (request.method === "POST" && url.pathname === "/v1/score") {
@@ -549,6 +556,19 @@ function handleMethodology(): Response {
 async function handleAdmin(request: Request, env: Env, url: URL): Promise<Response> {
   const admin = await requireAdminAccess(request, env);
 
+  if (request.method === "GET" && url.pathname === "/v1/admin/waitlist") {
+    const signups = await listWaitlistSignups(env, {
+      limit: readIntegerSearchParam(url, "limit", 500, 1, 5000),
+      status: parseWaitlistStatus(url.searchParams.get("status"))
+    });
+
+    if (url.searchParams.get("format") === "csv") {
+      return csvResponse(waitlistCsv(signups), "optiyou-waitlist.csv", url);
+    }
+
+    return jsonResponse({ signups, generatedAt: new Date().toISOString() });
+  }
+
   if (request.method === "GET" && url.pathname === "/v1/admin/review-queue") {
     return jsonResponse({ queue: await listContributionReviewQueue(env) });
   }
@@ -592,6 +612,132 @@ async function handleAdmin(request: Request, env: Env, url: URL): Promise<Respon
   }
 
   return errorResponse(404, "admin_route_not_found", "Admin route not found.");
+}
+
+async function handleWaitlistSignup(request: Request, env: Env): Promise<Response> {
+  const body = parseWaitlistSignupBody(await readJsonBody(request));
+  const result = await createWaitlistSignup(env, {
+    ...body,
+    cfCountry: readRequestCountry(request)
+  });
+
+  return jsonResponse({
+    ok: true,
+    alreadyJoined: result.alreadyJoined,
+    signup: {
+      id: result.signup.id,
+      email: result.signup.email,
+      createdAt: result.signup.createdAt
+    }
+  }, { status: result.alreadyJoined ? 200 : 201 });
+}
+
+function parseWaitlistSignupBody(value: unknown): {
+  email: string;
+  source: string;
+  referrer?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+} {
+  if (!value || typeof value !== "object") {
+    throw new HttpError(400, "invalid_waitlist_body", "Enter an email.");
+  }
+
+  return {
+    email: normalizeEmail(Reflect.get(value, "email")),
+    source: normalizeSource(Reflect.get(value, "source")),
+    referrer: optionalText(Reflect.get(value, "referrer"), 512),
+    utmSource: optionalText(Reflect.get(value, "utmSource"), 120),
+    utmMedium: optionalText(Reflect.get(value, "utmMedium"), 120),
+    utmCampaign: optionalText(Reflect.get(value, "utmCampaign"), 120)
+  };
+}
+
+function normalizeEmail(value: unknown): string {
+  if (typeof value !== "string") {
+    throw new HttpError(400, "invalid_email", "Enter a valid email.");
+  }
+
+  const email = value.trim().toLowerCase();
+  if (email.length < 3 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new HttpError(400, "invalid_email", "Enter a valid email.");
+  }
+
+  return email;
+}
+
+function normalizeSource(value: unknown): string {
+  const source = optionalText(value, 64) ?? "landing_page";
+  return /^[a-zA-Z0-9_.:-]+$/.test(source) ? source : "landing_page";
+}
+
+function optionalText(value: unknown, maxLength: number): string | undefined {
+  if (typeof value !== "string") {
+    return undefined;
+  }
+
+  const text = value.trim();
+  return text ? text.slice(0, maxLength) : undefined;
+}
+
+function readRequestCountry(request: Request): string | undefined {
+  const cf = Reflect.get(request, "cf");
+  if (!cf || typeof cf !== "object") {
+    return undefined;
+  }
+
+  const country = Reflect.get(cf, "country");
+  return typeof country === "string" && /^[A-Z]{2}$/.test(country) ? country : undefined;
+}
+
+function parseWaitlistStatus(value: string | null): "active" | "archived" | undefined {
+  return value === "active" || value === "archived" ? value : undefined;
+}
+
+function readIntegerSearchParam(url: URL, name: string, fallback: number, min: number, max: number): number {
+  const value = url.searchParams.get(name);
+  if (!value) {
+    return fallback;
+  }
+
+  const parsed = Number.parseInt(value, 10);
+  return Number.isFinite(parsed) ? Math.min(Math.max(parsed, min), max) : fallback;
+}
+
+function waitlistCsv(signups: WaitlistSignup[]): string {
+  const header = ["email", "source", "status", "created_at", "last_seen_at", "utm_source", "utm_medium", "utm_campaign", "cf_country", "referrer"];
+  const rows = signups.map((signup) => [
+    signup.email,
+    signup.source,
+    signup.status,
+    signup.createdAt,
+    signup.lastSeenAt,
+    signup.utmSource,
+    signup.utmMedium,
+    signup.utmCampaign,
+    signup.cfCountry,
+    signup.referrer
+  ]);
+
+  return [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\n") + "\n";
+}
+
+function csvCell(value: string | undefined): string {
+  return `"${(value ?? "").replace(/"/g, "\"\"")}"`;
+}
+
+function csvResponse(csv: string, filename: string, url: URL): Response {
+  return withResponseHeaders(
+    new Response(csv, {
+      headers: {
+        "Cache-Control": "no-store",
+        "Content-Disposition": `attachment; filename="${filename}"`,
+        "Content-Type": "text/csv; charset=utf-8"
+      }
+    }),
+    url
+  );
 }
 
 function parseScanRequest(value: unknown): ScanRequestBody {
